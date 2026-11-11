@@ -17,6 +17,14 @@ export type Section = {
   attribution: string
 }
 
+export const CLASSIFICATIONS = [
+  'Cisco Confidential',
+  'Cisco Highly Confidential',
+  'Cisco Public',
+] as const
+
+export type Classification = (typeof CLASSIFICATIONS)[number]
+
 export type DeckDocument = {
   id: string
   title: string
@@ -24,6 +32,7 @@ export type DeckDocument = {
   audience: string
   author: string
   date: string
+  classification: Classification
   templateId: string | null
   isSample: boolean
   sampleLabel: string
@@ -40,7 +49,12 @@ export type Template = {
   tone: 'paper' | 'pine'
   document: Omit<
     DeckDocument,
-    'id' | 'createdAt' | 'updatedAt' | 'isSample' | 'sampleLabel' | 'templateId'
+    | 'id'
+    | 'createdAt'
+    | 'updatedAt'
+    | 'isSample'
+    | 'sampleLabel'
+    | 'templateId'
   >
 }
 

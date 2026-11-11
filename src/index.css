@@ -1,18 +1,18 @@
 :root {
-  --paper: #f4ede3;
-  --paper-deep: #e7dccc;
-  --cream: #fbf7f0;
-  --ink: #1c1612;
-  --muted: #6a5f54;
-  --rule: #d3c6b4;
-  --sienna: #c2451e;
-  --pine: #243f39;
-  --pine-deep: #1a2e2a;
-  --gold: #c4a574;
-  --display: 'Fraunces', 'Iowan Old Style', Palatino, Georgia, serif;
-  --serif: 'Source Serif 4', 'Iowan Old Style', Georgia, serif;
-  --ui: 'Outfit', 'Avenir Next', 'Segoe UI', sans-serif;
-  --radius: 18px;
+  --paper: #e8eef3;
+  --paper-deep: #d5dee7;
+  --cream: #ffffff;
+  --ink: #1a1a1a;
+  --muted: #58595b;
+  --rule: #c5ced6;
+  --sienna: #049fd9;
+  --pine: #0d274d;
+  --pine-deep: #08182f;
+  --gold: #00bceb;
+  --display: Arial, Helvetica, 'Segoe UI', sans-serif;
+  --serif: Arial, Helvetica, 'Segoe UI', sans-serif;
+  --ui: Inter, Arial, Helvetica, sans-serif;
+  --radius: 12px;
   color: var(--ink);
   font-family: var(--serif);
   background: var(--paper);
@@ -36,8 +36,6 @@ body,
 
 body {
   background-color: var(--paper);
-  background-image: radial-gradient(rgba(28, 22, 18, 0.035) 0.7px, transparent 0.7px);
-  background-size: 3px 3px;
   color: var(--ink);
 }
 
@@ -70,11 +68,9 @@ a {
 
 .display {
   font-family: var(--display);
-  font-weight: 500;
-  font-optical-sizing: auto;
-  font-variation-settings: 'SOFT' 40, 'WONK' 1;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
 }
 
 .kicker,
@@ -660,18 +656,61 @@ button:focus-visible {
   background: var(--cream);
   max-width: 740px;
   margin: 0 auto;
-  padding: 4.2rem 3.6rem 5rem;
+  padding: 3.2rem 3.4rem 4.2rem;
   border: 1px solid var(--rule);
+  position: relative;
 }
 
 .proposal.is-compact {
   padding: 2.2rem 2rem 2.6rem;
 }
 
+.proposal-brand,
+.slide-brand {
+  margin: 0 0 1.6rem;
+}
+
+.cisco-logo {
+  width: 118px;
+  height: 52px;
+  display: block;
+}
+
+.is-compact .cisco-logo {
+  width: 88px;
+  height: 39px;
+}
+
+.cisco-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--ui);
+  font-size: 0.68rem;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  border-top: 1px solid var(--rule);
+  padding-top: 0.55rem;
+  margin-top: 2rem;
+}
+
+.slide .cisco-footer {
+  position: absolute;
+  left: 2.4rem;
+  right: 2.4rem;
+  bottom: 1.1rem;
+  margin-top: 0;
+}
+
+.cisco-footer.variant-white {
+  color: rgba(255, 255, 255, 0.72);
+  border-top-color: rgba(255, 255, 255, 0.28);
+}
+
 .proposal-cover {
-  padding-bottom: 2.4rem;
-  margin-bottom: 1.5rem;
-  border-bottom: 2px solid var(--ink);
+  padding-bottom: 2.2rem;
+  margin-bottom: 1.4rem;
+  border-bottom: 3px solid var(--sienna);
 }
 
 .brand-mark {
@@ -680,8 +719,13 @@ button:focus-visible {
 }
 
 .proposal-cover .kicker {
-  margin: 0 0 0.8rem;
+  margin: 0 0 0.35rem;
+  color: var(--sienna);
+}
+
+.proposal-cover .date-line {
   color: var(--muted);
+  margin-bottom: 0.9rem;
 }
 
 .proposal-cover h1,
@@ -766,8 +810,8 @@ button:focus-visible {
 
 .bullet-list li::before {
   content: '';
-  width: 0.45rem;
-  height: 0.45rem;
+  width: 0.42rem;
+  height: 0.42rem;
   background: var(--sienna);
   position: absolute;
   left: 0;
@@ -834,34 +878,39 @@ blockquote cite {
   aspect-ratio: 16 / 9;
   background: var(--cream);
   border: 1px solid var(--rule);
-  padding: 2.4rem 2.8rem;
+  padding: 1.8rem 2.4rem 3.2rem;
   display: flex;
   flex-direction: column;
   break-after: page;
   position: relative;
 }
 
-.slide-cover {
+.slide-cover,
+.slide-close {
   background: var(--pine);
   color: var(--cream);
   border-color: var(--pine);
   justify-content: flex-end;
+  padding-top: 6rem;
 }
 
-.slide-cover .brand-mark {
+.slide-cover .slide-brand,
+.slide-close .slide-brand {
   position: absolute;
-  top: 2.2rem;
-  left: 2.8rem;
-  color: var(--gold);
+  top: 1.8rem;
+  left: 2.4rem;
+  margin: 0;
 }
 
-.slide-cover .kicker {
+.slide-cover .kicker,
+.slide-close .kicker {
   color: var(--gold);
   margin: 0 0 0.8rem;
 }
 
-.slide-cover .lede {
-  color: rgba(251, 247, 240, 0.82);
+.slide-cover .lede,
+.slide-close .lede {
+  color: rgba(255, 255, 255, 0.82);
 }
 
 .slide-foot {
@@ -875,8 +924,8 @@ blockquote cite {
 .slide-top {
   display: flex;
   justify-content: space-between;
-  color: var(--muted);
-  margin-bottom: 1.4rem;
+  color: var(--sienna);
+  margin: 0 0 0.6rem;
 }
 
 .slide-content h2,
@@ -1011,7 +1060,38 @@ blockquote cite {
   .slide {
     aspect-ratio: auto;
     min-height: 22rem;
-    padding: 1.4rem 1.2rem 1.6rem;
+    padding: 1.4rem 1.2rem 3.8rem;
+  }
+
+  .slide-cover,
+  .slide-close {
+    justify-content: flex-start;
+    padding-top: 5.2rem;
+  }
+
+  .slide-cover .slide-brand,
+  .slide-close .slide-brand {
+    top: 1.1rem;
+    left: 1.2rem;
+  }
+
+  .slide-cover h1,
+  .slide-close h2 {
+    font-size: 1.85rem;
+  }
+
+  .slide .cisco-footer {
+    left: 1.2rem;
+    right: 1.2rem;
+    font-size: 0.58rem;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+
+  .slide-foot {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 0.4rem;
   }
 
   .topbar .primary {

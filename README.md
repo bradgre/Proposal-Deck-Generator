@@ -1,6 +1,6 @@
 # Clear Decks
 
-Write a short brief or start from a sample. Edit in section cards. Switch between a document-style proposal and a slide deck. Print to PDF from the browser.
+Write a short brief or start from a sample. Edit in section cards. Switch between a Cisco-format proposal and a 16:9 slide deck (logo, navy title slide, confidential footer). Print to PDF from the browser.
 
 Drafts stay in this browser (localStorage). Sample templates are labeled. No account and no API key.
 

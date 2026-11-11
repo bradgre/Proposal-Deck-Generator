@@ -73,7 +73,7 @@ export default function App() {
   return (
     <div className={previewing ? 'app is-preview' : 'app'}>
       <aside className="spine no-print" aria-hidden="true">
-        <span>Clear Decks</span>
+        <span>Cisco · Clear Decks</span>
       </aside>
       {screen.name === 'home' ? (
         <Home

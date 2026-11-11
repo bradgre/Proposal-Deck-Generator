@@ -1,6 +1,6 @@
-import type { Store } from './types'
+import type { Classification, DeckDocument, Store } from './types'
 
-const KEY = 'clear-decks.v1'
+const KEY = 'clear-decks.v2'
 
 export function loadStore(): Store {
   try {
@@ -12,10 +12,22 @@ export function loadStore(): Store {
     }
     const docs = (parsed as Store).documents
     if (!Array.isArray(docs)) return { documents: [] }
-    return { documents: docs }
+    return { documents: docs.map(normalizeDocument) }
   } catch {
     return { documents: [] }
   }
+}
+
+function normalizeDocument(doc: DeckDocument): DeckDocument {
+  const allowed: Classification[] = [
+    'Cisco Confidential',
+    'Cisco Highly Confidential',
+    'Cisco Public',
+  ]
+  const classification = allowed.includes(doc.classification)
+    ? doc.classification
+    : 'Cisco Confidential'
+  return { ...doc, classification }
 }
 
 export function saveStore(store: Store): void {

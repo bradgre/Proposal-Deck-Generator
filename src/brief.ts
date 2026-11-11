@@ -58,6 +58,7 @@ export function documentFromBrief(input: {
       month: 'long',
       year: 'numeric',
     }),
+    classification: 'Cisco Confidential',
     templateId: null,
     isSample: false,
     sampleLabel: '',

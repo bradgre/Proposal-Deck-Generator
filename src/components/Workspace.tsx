@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { emptySection } from '../templates'
-import type { DeckDocument, Mode, Output, Section, SectionKind } from '../types'
+import { CLASSIFICATIONS } from '../types'
+import type { Classification, DeckDocument, Mode, Output, Section, SectionKind } from '../types'
 import { DeckView } from './DeckView'
 import { ProposalView } from './ProposalView'
 import { SectionCard } from './SectionCard'
@@ -187,13 +188,33 @@ export function Workspace({
                   />
                 </label>
               </div>
-              <label>
-                Date
-                <input
-                  value={doc.date}
-                  onChange={(event) => patch({ date: event.target.value })}
-                />
-              </label>
+              <div className="split">
+                <label>
+                  Date
+                  <input
+                    value={doc.date}
+                    onChange={(event) => patch({ date: event.target.value })}
+                  />
+                </label>
+                <label>
+                  Classification
+                  <select
+                    value={doc.classification || 'Cisco Confidential'}
+                    onChange={(event) =>
+                      patch({
+                        classification: event.target.value as Classification,
+                      })
+                    }
+                    data-testid="doc-classification"
+                  >
+                    {CLASSIFICATIONS.map((item) => (
+                      <option key={item} value={item}>
+                        {item}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
             </article>
 
             {doc.sections.map((section, index) => (

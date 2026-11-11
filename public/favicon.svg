@@ -1,5 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <rect width="32" height="32" rx="7" fill="#243F39"/>
-  <rect x="7" y="8" width="18" height="7" rx="1.2" fill="#F4EDE3"/>
-  <rect x="7" y="18" width="12" height="6" rx="1.2" fill="#C2451E"/>
+  <rect width="32" height="32" rx="6" fill="#0D274D"/>
+  <rect x="5" y="10" width="1.7" height="6" rx="0.85" fill="#FFFFFF"/>
+  <rect x="8" y="8" width="1.7" height="8" rx="0.85" fill="#FFFFFF"/>
+  <rect x="11" y="6.5" width="1.7" height="9.5" rx="0.85" fill="#FFFFFF"/>
+  <rect x="14" y="5" width="1.7" height="11" rx="0.85" fill="#FFFFFF"/>
+  <rect x="17" y="5.5" width="1.7" height="10.5" rx="0.85" fill="#FFFFFF"/>
+  <rect x="20" y="7" width="1.7" height="9" rx="0.85" fill="#FFFFFF"/>
+  <rect x="23" y="9" width="1.7" height="7" rx="0.85" fill="#FFFFFF"/>
+  <rect x="26" y="11" width="1.7" height="5" rx="0.85" fill="#FFFFFF"/>
+  <text x="5" y="26" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="6.2" font-weight="700" letter-spacing="0.4">cisco</text>
 </svg>

@@ -1,5 +1,6 @@
 import { padIndex } from '../format'
 import type { DeckDocument, Section } from '../types'
+import { CiscoFooter, CiscoLogo } from './CiscoBrand'
 
 type Props = {
   doc: DeckDocument
@@ -10,8 +11,11 @@ export function ProposalView({ doc, compact = false }: Props) {
   return (
     <article className={compact ? 'proposal is-compact' : 'proposal'}>
       <header className="proposal-cover">
-        <p className="brand-mark">Clear Decks</p>
-        <p className="kicker">{doc.date || 'Draft'}</p>
+        <div className="proposal-brand">
+          <CiscoLogo variant="navy" />
+        </div>
+        <p className="kicker">{doc.classification || 'Cisco Confidential'}</p>
+        <p className="kicker date-line">{doc.date || 'Draft'}</p>
         <h1 className="display">{doc.title || 'Untitled'}</h1>
         {doc.subtitle ? <p className="lede">{doc.subtitle}</p> : null}
         <div className="cover-meta">
@@ -30,6 +34,10 @@ export function ProposalView({ doc, compact = false }: Props) {
       {doc.sections.map((section, index) => (
         <ProposalSection key={section.id} section={section} index={index} />
       ))}
+      <CiscoFooter
+        classification={doc.classification || 'Cisco Confidential'}
+        page={1}
+      />
     </article>
   )
 }

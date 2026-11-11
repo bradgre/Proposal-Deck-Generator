@@ -1,5 +1,6 @@
 import { padIndex } from '../format'
 import type { DeckDocument, Section } from '../types'
+import { CiscoFooter, CiscoLogo } from './CiscoBrand'
 
 type Props = {
   doc: DeckDocument
@@ -7,10 +8,15 @@ type Props = {
 }
 
 export function DeckView({ doc, compact = false }: Props) {
+  const visible = doc.sections.filter(sectionHasContent)
+  const total = visible.length + 2
+
   return (
     <div className={compact ? 'deck is-compact' : 'deck'}>
       <article className="slide slide-cover">
-        <p className="brand-mark">Clear Decks</p>
+        <div className="slide-brand">
+          <CiscoLogo variant="white" />
+        </div>
         <p className="kicker">{doc.date || 'Draft'}</p>
         <h1 className="display">{doc.title || 'Untitled'}</h1>
         {doc.subtitle ? <p className="lede">{doc.subtitle}</p> : null}
@@ -18,45 +24,81 @@ export function DeckView({ doc, compact = false }: Props) {
           <span>{doc.audience || '—'}</span>
           {doc.author ? <span>{doc.author}</span> : null}
         </div>
+        <CiscoFooter
+          classification={doc.classification || 'Cisco Confidential'}
+          page={1}
+          total={total}
+          variant="white"
+        />
       </article>
-      {doc.sections.map((section, index) => (
+      {visible.map((section, index) => (
         <DeckSlide
           key={section.id}
           section={section}
           index={index}
-          total={doc.sections.length}
+          page={index + 2}
+          total={total}
+          classification={doc.classification || 'Cisco Confidential'}
         />
       ))}
+      <article className="slide slide-close">
+        <div className="slide-brand">
+          <CiscoLogo variant="white" />
+        </div>
+        <h2 className="display">Thank you</h2>
+        <p className="lede">Questions and next steps</p>
+        <div className="slide-foot">
+          <span>{doc.author || 'Cisco'}</span>
+          <span>{doc.audience || ''}</span>
+        </div>
+        <CiscoFooter
+          classification={doc.classification || 'Cisco Confidential'}
+          page={total}
+          total={total}
+          variant="white"
+        />
+      </article>
     </div>
+  )
+}
+
+function sectionHasContent(section: Section): boolean {
+  const bullets = section.bullets.map((item) => item.trim()).filter(Boolean)
+  const stats = section.stats.filter((item) => item.value.trim() || item.label.trim())
+  return Boolean(
+    section.title.trim() ||
+      section.body.trim() ||
+      section.quote.trim() ||
+      bullets.length ||
+      stats.length,
   )
 }
 
 function DeckSlide({
   section,
   index,
+  page,
   total,
+  classification,
 }: {
   section: Section
   index: number
+  page: number
   total: number
+  classification: DeckDocument['classification']
 }) {
   const bullets = section.bullets.map((item) => item.trim()).filter(Boolean)
   const stats = section.stats.filter((item) => item.value.trim() || item.label.trim())
   const hasQuote = section.quote.trim().length > 0
-  const hasBody = section.body.trim().length > 0
-  const hasTitle = section.title.trim().length > 0
-  if (!hasTitle && !hasBody && bullets.length === 0 && stats.length === 0 && !hasQuote) {
-    return null
-  }
   const tone = section.kind === 'quote' ? 'slide-quote' : 'slide-content'
 
   return (
     <article className={`slide ${tone}`}>
+      <div className="slide-brand">
+        <CiscoLogo variant="navy" />
+      </div>
       <header className="slide-top">
         <span>{section.kicker || padIndex(index)}</span>
-        <span>
-          {padIndex(index + 1)} / {padIndex(total)}
-        </span>
       </header>
       {section.title ? <h2 className="display">{section.title}</h2> : null}
       {section.body ? <p className="body">{section.body}</p> : null}
@@ -83,6 +125,7 @@ function DeckSlide({
           ))}
         </ul>
       ) : null}
+      <CiscoFooter classification={classification} page={page} total={total} />
     </article>
   )
 }

@@ -21,15 +21,15 @@ export function Home({
     <div className="page home" data-testid="home">
       <header className="hero">
         <div className="hero-copy">
-          <p className="eyebrow">Clear Decks</p>
+          <p className="eyebrow">Clear Decks · Cisco format</p>
           <h1 className="display">
             Write less.
             <br />
             Read better.
           </h1>
           <p className="hero-lede">
-            A proposal and a slide deck from one short brief. Structured
-            sections, generous type, and a preview you would actually send.
+            A Cisco-format proposal and slide deck from one short brief.
+            Logo, navy title slide, confidential footer — ready to print.
           </p>
         </div>
         <button
