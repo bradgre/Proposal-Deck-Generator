@@ -1,0 +1,112 @@
+import { relativeTime } from '../format'
+import { TEMPLATES } from '../templates'
+import type { DeckDocument } from '../types'
+
+type Props = {
+  documents: DeckDocument[]
+  onOpenBrief: () => void
+  onOpenTemplate: (templateId: string) => void
+  onOpenDoc: (id: string) => void
+  onDeleteDoc: (id: string) => void
+}
+
+export function Home({
+  documents,
+  onOpenBrief,
+  onOpenTemplate,
+  onOpenDoc,
+  onDeleteDoc,
+}: Props) {
+  return (
+    <div className="page home" data-testid="home">
+      <header className="hero">
+        <div className="hero-copy">
+          <p className="eyebrow">Clear Decks</p>
+          <h1 className="display">
+            Write less.
+            <br />
+            Read better.
+          </h1>
+          <p className="hero-lede">
+            A proposal and a slide deck from one short brief. Structured
+            sections, generous type, and a preview you would actually send.
+          </p>
+        </div>
+        <button
+          type="button"
+          className="brief-cta"
+          onClick={onOpenBrief}
+          data-testid="start-brief"
+        >
+          <span className="kicker">Start here</span>
+          <strong className="display">From a brief</strong>
+          <p>Title, audience, a few talking points. We turn them into cards.</p>
+          <span className="cta-arrow">Continue →</span>
+        </button>
+      </header>
+
+      <section className="block">
+        <div className="block-head">
+          <h2>Sample templates</h2>
+          <p>Realistic copy, labeled as sample, ready to edit.</p>
+        </div>
+        <div className="template-grid">
+          {TEMPLATES.map((template) => (
+            <button
+              key={template.id}
+              type="button"
+              className={`template-card tone-${template.tone}`}
+              onClick={() => onOpenTemplate(template.id)}
+              data-testid={`template-${template.id}`}
+            >
+              <span className="template-num">{template.number}</span>
+              <span className="sample-pill">Sample</span>
+              <h3 className="display">{template.label}</h3>
+              <p>{template.blurb}</p>
+              <span className="template-title">{template.document.title}</span>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section className="block">
+        <div className="block-head">
+          <h2>Drafts in this browser</h2>
+          <p>Saved on this device only. Refresh will not wipe them.</p>
+        </div>
+        {documents.length === 0 ? (
+          <p className="empty">Nothing saved yet. Open a sample or start from a brief.</p>
+        ) : (
+          <ul className="draft-list">
+            {documents.map((doc) => (
+              <li key={doc.id}>
+                <button
+                  type="button"
+                  className="draft-open"
+                  onClick={() => onOpenDoc(doc.id)}
+                >
+                  <span className="draft-title">
+                    {doc.title || 'Untitled'}
+                    {doc.isSample ? (
+                      <span className="sample-pill sm">Sample</span>
+                    ) : null}
+                  </span>
+                  <span className="draft-meta">
+                    {doc.audience || 'No audience'} · {relativeTime(doc.updatedAt)}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  className="text-btn danger"
+                  onClick={() => onDeleteDoc(doc.id)}
+                >
+                  Delete
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    </div>
+  )
+}

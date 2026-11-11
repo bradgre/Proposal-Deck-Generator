@@ -1,0 +1,19 @@
+import type { Mode, Output, Screen } from './types'
+
+export function parseHash(hash = location.hash): Screen {
+  const raw = hash.replace(/^#/, '') || '/'
+  const parts = raw.split('/').filter(Boolean)
+  if (parts.length === 0) return { name: 'home' }
+  if (parts[0] === 'brief') return { name: 'brief' }
+  const id = parts[0]
+  if (!id) return { name: 'home' }
+  const mode: Mode = parts[1] === 'preview' ? 'preview' : 'edit'
+  const output: Output = parts[2] === 'deck' ? 'deck' : 'proposal'
+  return { name: 'work', id, mode, output }
+}
+
+export function toHash(screen: Screen): string {
+  if (screen.name === 'home') return '#/'
+  if (screen.name === 'brief') return '#/brief'
+  return `#/${screen.id}/${screen.mode}/${screen.output}`
+}

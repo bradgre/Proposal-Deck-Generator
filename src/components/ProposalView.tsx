@@ -1,0 +1,86 @@
+import { padIndex } from '../format'
+import type { DeckDocument, Section } from '../types'
+
+type Props = {
+  doc: DeckDocument
+  compact?: boolean
+}
+
+export function ProposalView({ doc, compact = false }: Props) {
+  return (
+    <article className={compact ? 'proposal is-compact' : 'proposal'}>
+      <header className="proposal-cover">
+        <p className="brand-mark">Clear Decks</p>
+        <p className="kicker">{doc.date || 'Draft'}</p>
+        <h1 className="display">{doc.title || 'Untitled'}</h1>
+        {doc.subtitle ? <p className="lede">{doc.subtitle}</p> : null}
+        <div className="cover-meta">
+          <div>
+            <span>Prepared for</span>
+            <strong>{doc.audience || '—'}</strong>
+          </div>
+          {doc.author ? (
+            <div>
+              <span>From</span>
+              <strong>{doc.author}</strong>
+            </div>
+          ) : null}
+        </div>
+      </header>
+      {doc.sections.map((section, index) => (
+        <ProposalSection key={section.id} section={section} index={index} />
+      ))}
+    </article>
+  )
+}
+
+function ProposalSection({
+  section,
+  index,
+}: {
+  section: Section
+  index: number
+}) {
+  const bullets = section.bullets.map((item) => item.trim()).filter(Boolean)
+  const stats = section.stats.filter((item) => item.value.trim() || item.label.trim())
+  const hasQuote = section.quote.trim().length > 0
+  const hasBody = section.body.trim().length > 0
+  const hasTitle = section.title.trim().length > 0
+  if (!hasTitle && !hasBody && bullets.length === 0 && stats.length === 0 && !hasQuote) {
+    return null
+  }
+
+  return (
+    <section className={`proposal-section kind-${section.kind}`}>
+      <div className="section-index">{padIndex(index)}</div>
+      <div className="section-body">
+        {section.kicker ? <p className="kicker">{section.kicker}</p> : null}
+        {hasTitle ? <h2 className="display">{section.title}</h2> : null}
+        {hasBody ? <p className="body">{section.body}</p> : null}
+        {hasQuote ? (
+          <blockquote>
+            <p>{section.quote}</p>
+            {section.attribution ? <cite>{section.attribution}</cite> : null}
+          </blockquote>
+        ) : null}
+        {stats.length > 0 ? (
+          <ul className="stat-row">
+            {stats.map((stat, i) => (
+              <li key={`${stat.label}-${i}`}>
+                <strong>{stat.value}</strong>
+                <span>{stat.label}</span>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+        {bullets.length > 0 ? (
+          <ul className="bullet-list">
+            {bullets.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
+    </section>
+  )
+}
