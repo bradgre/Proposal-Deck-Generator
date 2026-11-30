@@ -1,6 +1,8 @@
 import { padIndex } from '../format'
+import { sectionHasContent } from '../table'
 import type { DeckDocument, Section } from '../types'
 import { CiscoFooter, CiscoLogo } from './CiscoBrand'
+import { SectionMedia } from './SectionMedia'
 
 type Props = {
   doc: DeckDocument
@@ -54,7 +56,7 @@ function ProposalSection({
   const hasQuote = section.quote.trim().length > 0
   const hasBody = section.body.trim().length > 0
   const hasTitle = section.title.trim().length > 0
-  if (!hasTitle && !hasBody && bullets.length === 0 && stats.length === 0 && !hasQuote) {
+  if (!sectionHasContent(section)) {
     return null
   }
 
@@ -88,6 +90,7 @@ function ProposalSection({
             ))}
           </ul>
         ) : null}
+        <SectionMedia section={section} />
       </div>
     </section>
   )

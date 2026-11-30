@@ -1,9 +1,13 @@
-import type { Section, SectionKind } from '../types'
+import { applyKind, MAX_SERIES } from '../table'
+import type { ChartKind, ChartSource, ChartPoint, Section, SectionKind } from '../types'
+import { TableEditor } from './TableEditor'
 
 const KINDS: { id: SectionKind; label: string }[] = [
   { id: 'narrative', label: 'Story' },
   { id: 'list', label: 'List' },
   { id: 'stats', label: 'Numbers' },
+  { id: 'table', label: 'Table' },
+  { id: 'chart', label: 'Chart' },
   { id: 'quote', label: 'Quote' },
   { id: 'close', label: 'Close' },
 ]
@@ -29,6 +33,8 @@ export function SectionCard({
   const showBullets = section.kind === 'list' || section.kind === 'close'
   const showStats = section.kind === 'stats'
   const showQuote = section.kind === 'quote'
+  const showTable = section.kind === 'table' || section.kind === 'chart'
+  const showChart = section.kind === 'chart'
   const bodyWarn = section.body.length > 280
 
   function patch(partial: Partial<Section>) {
@@ -70,6 +76,23 @@ export function SectionCard({
     })
   }
 
+  function setSeries(i: number, partial: Partial<ChartPoint>) {
+    const chartSeries = section.chartSeries.map((point, idx) =>
+      idx === i ? { ...point, ...partial } : point,
+    )
+    patch({ chartSeries })
+  }
+
+  function addSeries() {
+    if (section.chartSeries.length >= MAX_SERIES) return
+    patch({ chartSeries: [...section.chartSeries, { label: '', value: '' }] })
+  }
+
+  function removeSeries(i: number) {
+    const next = section.chartSeries.filter((_, idx) => idx !== i)
+    patch({ chartSeries: next.length ? next : [{ label: '', value: '' }] })
+  }
+
   return (
     <article className="card" data-testid={`section-${index}`}>
       <header className="card-head">
@@ -81,7 +104,7 @@ export function SectionCard({
           id={`kind-${section.id}`}
           value={section.kind}
           onChange={(event) =>
-            patch({ kind: event.target.value as SectionKind })
+            onChange(applyKind(section, event.target.value as SectionKind))
           }
         >
           {KINDS.map((kind) => (
@@ -239,6 +262,137 @@ export function SectionCard({
             disabled={section.stats.length >= 4}
           >
             Add a number
+          </button>
+        </fieldset>
+      ) : null}
+
+      {showChart ? (
+        <div className="chart-controls">
+          <fieldset>
+            <legend>Chart</legend>
+            <div className="seg compact" role="group" aria-label="Chart type">
+              {(['bar', 'line'] as ChartKind[]).map((kind) => (
+                <button
+                  key={kind}
+                  type="button"
+                  className={section.chartKind === kind ? 'on' : ''}
+                  onClick={() => patch({ chartKind: kind })}
+                >
+                  {kind === 'bar' ? 'Bar' : 'Line'}
+                </button>
+              ))}
+            </div>
+            <div className="seg compact" role="group" aria-label="Chart data">
+              {(['table', 'series'] as ChartSource[]).map((source) => (
+                <button
+                  key={source}
+                  type="button"
+                  className={section.chartSource === source ? 'on' : ''}
+                  onClick={() => patch({ chartSource: source })}
+                >
+                  {source === 'table' ? 'From table' : 'Label / value'}
+                </button>
+              ))}
+            </div>
+          </fieldset>
+        </div>
+      ) : null}
+
+      {showTable && (section.kind === 'table' || section.chartSource === 'table') ? (
+        <>
+          <TableEditor
+            table={section.table}
+            onChange={(table) => {
+              const labelStill = table.columns.some(
+                (column) => column.id === section.chartLabelColumn,
+              )
+              const valueStill = table.columns.some(
+                (column) => column.id === section.chartValueColumn,
+              )
+              patch({
+                table,
+                chartLabelColumn: labelStill
+                  ? section.chartLabelColumn
+                  : (table.columns[0]?.id ?? ''),
+                chartValueColumn: valueStill
+                  ? section.chartValueColumn
+                  : (table.columns.find((column) => column.format !== 'text')
+                      ?.id ??
+                    table.columns[table.columns.length - 1]?.id ??
+                    ''),
+              })
+            }}
+          />
+          {showChart && section.chartSource === 'table' ? (
+            <div className="split">
+              <label>
+                Label column
+                <select
+                  value={section.chartLabelColumn}
+                  onChange={(event) =>
+                    patch({ chartLabelColumn: event.target.value })
+                  }
+                >
+                  {section.table.columns.map((column) => (
+                    <option key={column.id} value={column.id}>
+                      {column.header || 'Untitled'}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                Value column
+                <select
+                  value={section.chartValueColumn}
+                  onChange={(event) =>
+                    patch({ chartValueColumn: event.target.value })
+                  }
+                >
+                  {section.table.columns.map((column) => (
+                    <option key={column.id} value={column.id}>
+                      {column.header || 'Untitled'}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+          ) : null}
+        </>
+      ) : null}
+
+      {showChart && section.chartSource === 'series' ? (
+        <fieldset>
+          <legend>Values</legend>
+          {section.chartSeries.map((point, i) => (
+            <div className="row-stat" key={`c-${i}`}>
+              <input
+                value={point.label}
+                placeholder="Label"
+                onChange={(event) => setSeries(i, { label: event.target.value })}
+              />
+              <input
+                value={point.value}
+                placeholder="$12,000"
+                inputMode="decimal"
+                onChange={(event) => setSeries(i, { value: event.target.value })}
+              />
+              <button
+                type="button"
+                className="icon-btn"
+                onClick={() => removeSeries(i)}
+                aria-label="Remove value"
+              >
+                ×
+              </button>
+            </div>
+          ))}
+          <button
+            type="button"
+            className="text-btn"
+            onClick={addSeries}
+            disabled={section.chartSeries.length >= MAX_SERIES}
+          >
+            Add a value
           </button>
         </fieldset>
       ) : null}

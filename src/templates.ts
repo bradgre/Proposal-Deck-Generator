@@ -1,18 +1,84 @@
 import { uid } from './ids'
+import { applyKind, cloneTable, makeTable, visualDefaults } from './table'
 import type { DeckDocument, Section, Template } from './types'
 
-function section(partial: Omit<Section, 'id'>): Section {
-  return { id: uid(), ...partial }
+function section(partial: Pick<Section, 'kind'> & Partial<Section>): Section {
+  const defaults = visualDefaults()
+  const table = partial.table ?? defaults.table
+  return {
+    id: uid(),
+    kicker: '',
+    title: '',
+    body: '',
+    bullets: [],
+    stats: [],
+    quote: '',
+    attribution: '',
+    ...defaults,
+    ...partial,
+    table,
+    chartLabelColumn:
+      partial.chartLabelColumn ||
+      table.columns[0]?.id ||
+      defaults.chartLabelColumn,
+    chartValueColumn:
+      partial.chartValueColumn ||
+      table.columns.find((column) => column.format === 'money')?.id ||
+      table.columns.find((column) => column.format === 'number')?.id ||
+      table.columns[table.columns.length - 1]?.id ||
+      defaults.chartValueColumn,
+  }
 }
 
-const blank = {
-  kicker: '',
-  title: '',
-  body: '',
-  bullets: [] as string[],
-  stats: [] as { value: string; label: string }[],
-  quote: '',
-  attribution: '',
+function northwindPriceTable() {
+  return makeTable(
+    [
+      { header: 'Product', format: 'text' },
+      { header: 'SKU', format: 'text' },
+      { header: 'Qty', format: 'number' },
+      { header: 'Unit price', format: 'money' },
+      { header: 'Line total', format: 'money' },
+    ],
+    [
+      [
+        'Cisco Secure Access Essentials (12 mo)',
+        'L-CSA-ESS',
+        '4,200',
+        '$8.40',
+        '$35,280.00',
+      ],
+      ['Duo Advantage (12 mo)', 'L-DUO-ADV', '4,200', '$3.00', '$12,600.00'],
+      [
+        'ThousandEyes Enterprise Agent',
+        'TE-ENT-AG',
+        '12',
+        '$1,250.00',
+        '$15,000.00',
+      ],
+      [
+        'Implementation — 90-day cadence',
+        'SVC-IMP-90',
+        '1',
+        '$28,500.00',
+        '$28,500.00',
+      ],
+    ],
+  )
+}
+
+function northwindMixTable() {
+  return makeTable(
+    [
+      { header: 'SKU family', format: 'text' },
+      { header: 'Year-1', format: 'money' },
+    ],
+    [
+      ['Secure Access', '$35,280.00'],
+      ['Duo MFA', '$12,600.00'],
+      ['ThousandEyes', '$15,000.00'],
+      ['Implementation', '$28,500.00'],
+    ],
+  )
 }
 
 export const TEMPLATES: Template[] = [
@@ -31,14 +97,12 @@ export const TEMPLATES: Template[] = [
       classification: 'Cisco Confidential',
       sections: [
         section({
-          ...blank,
           kind: 'narrative',
           kicker: 'What we heard',
           title: 'Clinicians wait on the VPN. Security waits on exceptions.',
           body: 'Northwind still hairpins clinic traffic through a data-center VPN. After-hours contractors share a portal password. The board asked for zero trust without a twelve-month freeze on care delivery.',
         }),
         section({
-          ...blank,
           kind: 'list',
           kicker: 'Scope',
           title: 'Three moves, not a rip-and-replace.',
@@ -49,7 +113,6 @@ export const TEMPLATES: Template[] = [
           ],
         }),
         section({
-          ...blank,
           kind: 'stats',
           kicker: 'Shape',
           title: 'Twelve weeks, two gates, one executive readout.',
@@ -60,14 +123,26 @@ export const TEMPLATES: Template[] = [
           ],
         }),
         section({
-          ...blank,
           kind: 'narrative',
           kicker: 'Investment',
           title: 'A named SKU. No surprises in week five.',
           body: 'Secure Access and ThousandEyes for 4,200 users, plus implementation. Hardware refresh is out of scope and will be flagged before it starts.',
         }),
         section({
-          ...blank,
+          kind: 'table',
+          kicker: 'Price',
+          title: 'Year-one list, by SKU.',
+          table: northwindPriceTable(),
+        }),
+        section({
+          kind: 'chart',
+          kicker: 'Mix',
+          title: 'Most of the spend is access, not implementation.',
+          chartKind: 'bar',
+          chartSource: 'table',
+          table: northwindMixTable(),
+        }),
+        section({
           kind: 'close',
           kicker: 'Next',
           title: 'If this reads right, we start the week of the 17th.',
@@ -96,14 +171,12 @@ export const TEMPLATES: Template[] = [
       classification: 'Cisco Confidential',
       sections: [
         section({
-          ...blank,
           kind: 'narrative',
           kicker: 'This week',
           title: 'Assurance is in. Change windows are not.',
           body: 'Site 12 is green on the new fabric. Legal has not signed the change window for sites 13 through 18. We can hold December 9 with a reduced set, or we slip four days and finish the campus.',
         }),
         section({
-          ...blank,
           kind: 'stats',
           kicker: 'Pulse',
           title: 'The numbers that matter this Friday.',
@@ -114,7 +187,6 @@ export const TEMPLATES: Template[] = [
           ],
         }),
         section({
-          ...blank,
           kind: 'list',
           kicker: 'Needs',
           title: 'Two decisions, one owner each.',
@@ -125,7 +197,6 @@ export const TEMPLATES: Template[] = [
           ],
         }),
         section({
-          ...blank,
           kind: 'quote',
           kicker: 'From the pilot',
           title: '',
@@ -133,7 +204,6 @@ export const TEMPLATES: Template[] = [
           attribution: 'Priya N., network operations, Northwind Health',
         }),
         section({
-          ...blank,
           kind: 'close',
           kicker: 'Ask',
           title: 'Reply with A or B on the remaining sites.',
@@ -162,14 +232,12 @@ export const TEMPLATES: Template[] = [
       classification: 'Cisco Confidential',
       sections: [
         section({
-          ...blank,
           kind: 'narrative',
           kicker: 'The problem',
           title: 'The network looks green. The meeting does not.',
           body: 'Webex fails in two buildings and the dashboard still says 99.9%. Your team traces hops. The user has already joined from a phone. ThousandEyes and Meraki together show the last mile and the SaaS path as one story.',
         }),
         section({
-          ...blank,
           kind: 'list',
           kicker: 'Approach',
           title: 'Instrument the paths that matter, not every packet.',
@@ -180,7 +248,6 @@ export const TEMPLATES: Template[] = [
           ],
         }),
         section({
-          ...blank,
           kind: 'stats',
           kicker: 'Proof',
           title: 'Peers who stopped arguing about the WAN.',
@@ -191,7 +258,6 @@ export const TEMPLATES: Template[] = [
           ],
         }),
         section({
-          ...blank,
           kind: 'quote',
           kicker: 'A customer',
           title: '',
@@ -199,7 +265,6 @@ export const TEMPLATES: Template[] = [
           attribution: 'Elena Voss, director of networking, City of Durham',
         }),
         section({
-          ...blank,
           kind: 'close',
           kicker: 'The ask',
           title: 'A 30-day proof on two buildings.',
@@ -228,14 +293,12 @@ export const TEMPLATES: Template[] = [
       classification: 'Cisco Confidential',
       sections: [
         section({
-          ...blank,
           kind: 'narrative',
           kicker: 'Why we are here',
           title: 'We have four designs. We need one.',
           body: 'Each team is shipping controls. None of us can say what we will refuse next year. This room exists to name the bet, the kill list, and who owns the follow-through.',
         }),
         section({
-          ...blank,
           kind: 'list',
           kicker: 'Outcomes',
           title: 'We leave with three artifacts, not a vibe.',
@@ -246,7 +309,6 @@ export const TEMPLATES: Template[] = [
           ],
         }),
         section({
-          ...blank,
           kind: 'stats',
           kicker: 'Shape of the days',
           title: 'Short plenaries. Long tables. No slide karaoke.',
@@ -257,7 +319,6 @@ export const TEMPLATES: Template[] = [
           ],
         }),
         section({
-          ...blank,
           kind: 'list',
           kicker: 'Agenda',
           title: 'Tuesday we map. Wednesday we choose.',
@@ -269,7 +330,6 @@ export const TEMPLATES: Template[] = [
           ],
         }),
         section({
-          ...blank,
           kind: 'close',
           kicker: 'Please bring',
           title: 'Come with one control you are willing to stop.',
@@ -295,12 +355,24 @@ export function cloneTemplate(templateId: string): DeckDocument | null {
     templateId: template.id,
     isSample: true,
     sampleLabel: template.label,
-    sections: template.document.sections.map((item) => ({
-      ...item,
-      id: uid(),
-      bullets: [...item.bullets],
-      stats: item.stats.map((stat) => ({ ...stat })),
-    })),
+    sections: template.document.sections.map((item) => {
+      const { table, idMap } = cloneTable(item.table)
+      return {
+        ...item,
+        id: uid(),
+        bullets: [...item.bullets],
+        stats: item.stats.map((stat) => ({ ...stat })),
+        table,
+        chartLabelColumn:
+          idMap.get(item.chartLabelColumn) ?? table.columns[0]?.id ?? '',
+        chartValueColumn:
+          idMap.get(item.chartValueColumn) ??
+          table.columns.find((column) => column.format === 'money')?.id ??
+          table.columns[table.columns.length - 1]?.id ??
+          '',
+        chartSeries: item.chartSeries.map((point) => ({ ...point })),
+      }
+    }),
     createdAt: now,
     updatedAt: now,
   }
@@ -310,21 +382,19 @@ export function emptySection(
   kind: Section['kind'] = 'narrative',
   kicker = '',
 ): Section {
-  return {
-    id: uid(),
+  return applyKind(
+    {
+      id: uid(),
+      kind: 'narrative',
+      kicker,
+      title: '',
+      body: '',
+      bullets: [],
+      stats: [],
+      quote: '',
+      attribution: '',
+      ...visualDefaults(),
+    },
     kind,
-    kicker,
-    title: '',
-    body: '',
-    bullets: kind === 'list' || kind === 'close' ? [''] : [],
-    stats:
-      kind === 'stats'
-        ? [
-            { value: '', label: '' },
-            { value: '', label: '' },
-          ]
-        : [],
-    quote: '',
-    attribution: '',
-  }
+  )
 }

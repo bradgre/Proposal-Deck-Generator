@@ -1,8 +1,42 @@
-export type SectionKind = 'narrative' | 'list' | 'stats' | 'quote' | 'close'
+export type SectionKind =
+  | 'narrative'
+  | 'list'
+  | 'stats'
+  | 'quote'
+  | 'close'
+  | 'table'
+  | 'chart'
 
 export type Stat = {
   value: string
   label: string
+}
+
+export type ColumnFormat = 'text' | 'number' | 'money'
+
+export type TableColumn = {
+  id: string
+  header: string
+  format: ColumnFormat
+}
+
+export type TableRow = {
+  id: string
+  cells: Record<string, string>
+}
+
+export type TableData = {
+  columns: TableColumn[]
+  rows: TableRow[]
+}
+
+export type ChartKind = 'bar' | 'line'
+
+export type ChartSource = 'table' | 'series'
+
+export type ChartPoint = {
+  label: string
+  value: string
 }
 
 export type Section = {
@@ -15,6 +49,12 @@ export type Section = {
   stats: Stat[]
   quote: string
   attribution: string
+  table: TableData
+  chartKind: ChartKind
+  chartSource: ChartSource
+  chartLabelColumn: string
+  chartValueColumn: string
+  chartSeries: ChartPoint[]
 }
 
 export const CLASSIFICATIONS = [
