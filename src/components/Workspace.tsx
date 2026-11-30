@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { PRODUCT_NAME } from '../brand'
 import { emptySection } from '../templates'
 import { CLASSIFICATIONS } from '../types'
 import type { Classification, DeckDocument, Mode, Output, Section, SectionKind } from '../types'
@@ -88,6 +89,9 @@ export function Workspace({
         <button type="button" className="text-btn" onClick={onBack}>
           ← Drafts
         </button>
+        <p className="topbar-product" data-testid="product-name">
+          {PRODUCT_NAME}
+        </p>
         <div className="topbar-title">
           <strong>
             {doc.title || 'Untitled'}

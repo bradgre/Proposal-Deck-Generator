@@ -2,7 +2,8 @@
   "name": "clear-decks",
   "private": true,
   "version": "1.0.0",
-  "description": "Write a proposal and a slide deck from one short brief.",
+  "title": "Cisco Security Proposal Generator",
+  "description": "Cisco Security Proposal Generator — a Cisco Dark proposal and 16:9 slide deck from one short brief.",
   "type": "module",
   "scripts": {
     "dev": "vite",

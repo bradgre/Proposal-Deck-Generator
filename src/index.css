@@ -130,9 +130,10 @@ a {
   writing-mode: vertical-rl;
   transform: rotate(180deg);
   font-family: var(--ui);
-  font-size: 0.72rem;
-  letter-spacing: 0.32em;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .page {
@@ -151,6 +152,7 @@ a {
 .eyebrow {
   color: var(--sienna);
   margin: 0 0 1rem;
+  line-height: 1.55;
 }
 
 .hero h1 {
@@ -514,6 +516,16 @@ button:focus-visible {
   background: color-mix(in srgb, var(--paper) 88%, transparent);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--rule);
+}
+
+.topbar-product {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--ui);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .topbar-title {
