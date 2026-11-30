@@ -14,12 +14,15 @@ export function DeckView({ doc, compact = false }: Props) {
   return (
     <div className={compact ? 'deck is-compact' : 'deck'}>
       <article className="slide slide-cover">
+        <div className="slide-orb" aria-hidden="true" />
         <div className="slide-brand">
           <CiscoLogo variant="white" />
         </div>
-        <p className="kicker">{doc.date || 'Draft'}</p>
-        <h1 className="display">{doc.title || 'Untitled'}</h1>
-        {doc.subtitle ? <p className="lede">{doc.subtitle}</p> : null}
+        <div className="slide-cover-copy">
+          <p className="kicker">{doc.date || 'Draft'}</p>
+          <h1 className="display">{doc.title || 'Untitled'}</h1>
+          {doc.subtitle ? <p className="lede">{doc.subtitle}</p> : null}
+        </div>
         <div className="slide-foot">
           <span>{doc.audience || '—'}</span>
           {doc.author ? <span>{doc.author}</span> : null}
@@ -42,11 +45,14 @@ export function DeckView({ doc, compact = false }: Props) {
         />
       ))}
       <article className="slide slide-close">
+        <div className="slide-orb" aria-hidden="true" />
         <div className="slide-brand">
           <CiscoLogo variant="white" />
         </div>
-        <h2 className="display">Thank you</h2>
-        <p className="lede">Questions and next steps</p>
+        <div className="slide-cover-copy">
+          <h2 className="display">Thank you</h2>
+          <p className="lede">Questions and next steps</p>
+        </div>
         <div className="slide-foot">
           <span>{doc.author || 'Cisco'}</span>
           <span>{doc.audience || ''}</span>
@@ -95,7 +101,7 @@ function DeckSlide({
   return (
     <article className={`slide ${tone}`}>
       <div className="slide-brand">
-        <CiscoLogo variant="navy" />
+        <CiscoLogo variant="white" />
       </div>
       <header className="slide-top">
         <span>{section.kicker || padIndex(index)}</span>

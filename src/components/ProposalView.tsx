@@ -12,7 +12,7 @@ export function ProposalView({ doc, compact = false }: Props) {
     <article className={compact ? 'proposal is-compact' : 'proposal'}>
       <header className="proposal-cover">
         <div className="proposal-brand">
-          <CiscoLogo variant="navy" />
+          <CiscoLogo variant="white" />
         </div>
         <p className="kicker">{doc.classification || 'Cisco Confidential'}</p>
         <p className="kicker date-line">{doc.date || 'Draft'}</p>

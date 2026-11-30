@@ -1,17 +1,33 @@
 :root {
+  /* Tokens copied from cisco-sample-Test-Agent.pptx
+     theme "Cisco Dark 05-21-2025" / scheme "Cisco Dark 4-16-2025".
+     CiscoSansTT is licensed; Inter + Arial are the web-safe fallbacks
+     (both appear in the PPTX font list). */
+  --navy: #07182d;
+  --navy-band: #0e2b44;
+  --navy-card: #0a1a3d;
+  --navy-mask: #06182d;
+  --snow: #f4f8fb;
   --paper: #e8eef3;
   --paper-deep: #d5dee7;
   --cream: #ffffff;
   --ink: #1a1a1a;
   --muted: #58595b;
+  --muted-on-navy: #b4b9c0;
+  --footer-ink: #afc3d3;
   --rule: #c5ced6;
-  --sienna: #049fd9;
-  --pine: #0d274d;
-  --pine-deep: #08182f;
+  --sienna: #02c8ff;
+  --pine: #07182d;
+  --pine-deep: #06182d;
   --gold: #00bceb;
-  --display: Arial, Helvetica, 'Segoe UI', sans-serif;
-  --serif: Arial, Helvetica, 'Segoe UI', sans-serif;
+  --accent: #02c8ff;
+  --accent-blue: #0a60ff;
+  --accent-magenta: #ff007f;
+  --accent-orange: #ff9000;
+  --display: Inter, Arial, Helvetica, sans-serif;
+  --serif: Inter, Arial, Helvetica, sans-serif;
   --ui: Inter, Arial, Helvetica, sans-serif;
+  --footer-font: Arial, Helvetica, sans-serif;
   --radius: 12px;
   color: var(--ink);
   font-family: var(--serif);
@@ -68,9 +84,9 @@ a {
 
 .display {
   font-family: var(--display);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.12;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.15;
 }
 
 .kicker,
@@ -552,8 +568,8 @@ button:focus-visible {
 .sample-banner {
   margin: 0;
   padding: 0.7rem 1.4rem;
-  background: #efe3c8;
-  color: var(--pine-deep);
+  background: var(--navy-band);
+  color: var(--snow);
   font-family: var(--ui);
   font-size: 0.88rem;
   letter-spacing: 0.02em;
@@ -653,64 +669,88 @@ button:focus-visible {
 }
 
 .proposal {
-  background: var(--cream);
+  background: var(--navy);
+  color: var(--snow);
   max-width: 740px;
   margin: 0 auto;
-  padding: 3.2rem 3.4rem 4.2rem;
-  border: 1px solid var(--rule);
+  padding: 2.6rem 3rem 3.2rem;
+  border: 1px solid var(--navy-band);
   position: relative;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
 }
 
 .proposal.is-compact {
-  padding: 2.2rem 2rem 2.6rem;
+  padding: 1.8rem 1.6rem 2rem;
 }
 
 .proposal-brand,
 .slide-brand {
-  margin: 0 0 1.6rem;
+  margin: 0 0 1.4rem;
 }
 
 .cisco-logo {
-  width: 118px;
-  height: 52px;
+  width: 88px;
+  height: auto;
   display: block;
+  overflow: visible;
 }
 
 .is-compact .cisco-logo {
-  width: 88px;
-  height: 39px;
+  width: 64px;
+}
+
+.slide .cisco-logo {
+  width: 7.2cqw;
 }
 
 .cisco-footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  font-family: var(--ui);
-  font-size: 0.68rem;
-  letter-spacing: 0.02em;
-  color: var(--muted);
-  border-top: 1px solid var(--rule);
-  padding-top: 0.55rem;
-  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0.75rem;
+  align-items: end;
+  font-family: var(--footer-font);
+  font-size: 0.48rem;
+  letter-spacing: 0;
+  color: var(--footer-ink);
+  border-top: 0;
+  padding-top: 0;
+  margin-top: 1.5rem;
+}
+
+.cisco-footer-copy {
+  justify-self: start;
+}
+
+.cisco-footer-class {
+  justify-self: center;
+  text-align: center;
+}
+
+.cisco-footer-page {
+  justify-self: end;
+  text-align: right;
+  font-size: 0.47rem;
 }
 
 .slide .cisco-footer {
   position: absolute;
-  left: 2.4rem;
-  right: 2.4rem;
-  bottom: 1.1rem;
+  left: 5.2cqw;
+  right: 5.2cqw;
+  bottom: 2.2cqw;
   margin-top: 0;
+  font-size: 0.72cqw;
+  z-index: 2;
 }
 
-.cisco-footer.variant-white {
-  color: rgba(255, 255, 255, 0.72);
-  border-top-color: rgba(255, 255, 255, 0.28);
+.slide .cisco-footer-page {
+  font-size: 0.72cqw;
 }
 
 .proposal-cover {
-  padding-bottom: 2.2rem;
-  margin-bottom: 1.4rem;
-  border-bottom: 3px solid var(--sienna);
+  padding-bottom: 1.8rem;
+  margin-bottom: 1.2rem;
+  border-bottom: 1px solid var(--gold);
 }
 
 .brand-mark {
@@ -720,26 +760,37 @@ button:focus-visible {
 
 .proposal-cover .kicker {
   margin: 0 0 0.35rem;
-  color: var(--sienna);
+  color: var(--accent);
+  letter-spacing: 0.08em;
 }
 
 .proposal-cover .date-line {
-  color: var(--muted);
+  color: var(--muted-on-navy);
   margin-bottom: 0.9rem;
 }
 
-.proposal-cover h1,
-.slide-cover h1 {
-  font-size: clamp(2.6rem, 5.5vw, 4.4rem);
-  margin: 0 0 1rem;
+.proposal-cover h1 {
+  font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+  margin: 0 0 0.85rem;
+  color: var(--cream);
+  max-width: 18ch;
+}
+
+.slide-cover h1,
+.slide-close h2 {
+  font-size: 4.15cqw;
+  margin: 0 0 1.1cqw;
+  color: var(--cream);
+  max-width: 18ch;
+  line-height: 1.12;
 }
 
 .lede {
-  font-size: 1.28rem;
+  font-size: 1.15rem;
   line-height: 1.4;
   max-width: 34rem;
-  margin: 0 0 2rem;
-  color: var(--muted);
+  margin: 0 0 1.6rem;
+  color: var(--muted-on-navy);
 }
 
 .cover-meta {
@@ -750,46 +801,50 @@ button:focus-visible {
 
 .cover-meta span {
   display: block;
-  color: var(--muted);
+  color: var(--muted-on-navy);
   margin-bottom: 0.3rem;
 }
 
 .cover-meta strong {
   font-family: var(--display);
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   font-weight: 500;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
+  color: var(--snow);
 }
 
 .proposal-section {
   display: grid;
   grid-template-columns: 3.2rem 1fr;
   gap: 1rem;
-  padding: 2.1rem 0;
-  border-bottom: 1px solid var(--rule);
+  padding: 1.8rem 0;
+  border-bottom: 1px solid rgba(175, 195, 211, 0.22);
   break-inside: avoid;
 }
 
 .section-index {
-  color: var(--sienna);
+  color: var(--accent);
   padding-top: 0.35rem;
 }
 
 .section-body h2 {
-  font-size: clamp(1.6rem, 3vw, 2.15rem);
+  font-size: clamp(1.45rem, 2.6vw, 1.9rem);
   margin: 0 0 0.7rem;
+  color: var(--cream);
 }
 
 .section-body .kicker {
   margin: 0 0 0.45rem;
-  color: var(--sienna);
+  color: var(--accent);
+  letter-spacing: 0.08em;
 }
 
 .body {
-  font-size: 1.12rem;
+  font-size: 1.05rem;
   line-height: 1.5;
   margin: 0 0 1rem;
   max-width: 38em;
+  color: var(--snow);
 }
 
 .bullet-list {
@@ -804,66 +859,75 @@ button:focus-visible {
 .bullet-list li {
   padding-left: 1.1rem;
   position: relative;
-  font-size: 1.08rem;
+  font-size: 1.05rem;
   line-height: 1.4;
+  color: var(--snow);
 }
 
 .bullet-list li::before {
-  content: '';
-  width: 0.42rem;
-  height: 0.42rem;
-  background: var(--sienna);
+  content: '•';
+  font-family: var(--footer-font);
+  color: var(--cream);
   position: absolute;
   left: 0;
-  top: 0.45rem;
+  top: 0;
 }
 
 .stat-row {
   list-style: none;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
+  gap: 0.75rem;
   margin: 1rem 0 0;
-  padding: 1rem 0 0;
-  border-top: 1px solid var(--rule);
+  padding: 0;
+  border-top: 0;
+}
+
+.stat-row li {
+  background: var(--navy-card);
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  padding: 0.85rem 0.9rem 0.95rem;
 }
 
 .stat-row strong {
   display: block;
   font-family: var(--display);
-  font-size: 2rem;
+  font-size: 1.7rem;
   font-weight: 500;
-  letter-spacing: -0.03em;
+  letter-spacing: 0;
+  color: var(--cream);
 }
 
 .stat-row span {
   font-family: var(--ui);
   font-size: 0.78rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--accent);
 }
 
 blockquote {
   margin: 0.4rem 0 0;
   padding-left: 1.1rem;
-  border-left: 3px solid var(--sienna);
+  border-left: 3px solid var(--accent);
 }
 
 blockquote p {
   font-family: var(--display);
-  font-size: 1.55rem;
+  font-size: 1.45rem;
   line-height: 1.25;
   margin: 0 0 0.6rem;
+  color: var(--cream);
 }
 
 blockquote cite {
   font-family: var(--ui);
   font-style: normal;
   font-size: 0.8rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--muted-on-navy);
 }
 
 .deck {
@@ -876,117 +940,190 @@ blockquote cite {
 .slide {
   width: min(100%, 1040px);
   aspect-ratio: 16 / 9;
-  background: var(--cream);
-  border: 1px solid var(--rule);
-  padding: 1.8rem 2.4rem 3.2rem;
+  container-type: inline-size;
+  background: var(--navy);
+  color: var(--snow);
+  border: 1px solid var(--navy-band);
+  padding: 4.5cqw 5.2cqw 8.5cqw;
   display: flex;
   flex-direction: column;
   break-after: page;
   position: relative;
+  overflow: hidden;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.slide-orb {
+  position: absolute;
+  right: -8%;
+  top: 12%;
+  width: 42%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 38%, #02c8ff 0%, transparent 42%),
+    radial-gradient(circle at 62% 30%, #0a60ff 0%, transparent 46%),
+    radial-gradient(circle at 58% 68%, #ff007f 0%, transparent 44%),
+    radial-gradient(circle at 38% 72%, #ff9000 0%, transparent 40%);
+  opacity: 0.55;
+  pointer-events: none;
+  filter: blur(2px);
 }
 
 .slide-cover,
 .slide-close {
-  background: var(--pine);
+  background: var(--navy);
   color: var(--cream);
-  border-color: var(--pine);
-  justify-content: flex-end;
-  padding-top: 6rem;
+  border-color: var(--navy-band);
+  justify-content: flex-start;
 }
 
 .slide-cover .slide-brand,
 .slide-close .slide-brand {
-  position: absolute;
-  top: 1.8rem;
-  left: 2.4rem;
+  position: relative;
+  top: auto;
+  left: auto;
   margin: 0;
+  z-index: 1;
+}
+
+.slide-cover-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 62%;
+  margin-top: 5.5cqw;
 }
 
 .slide-cover .kicker,
 .slide-close .kicker {
-  color: var(--gold);
-  margin: 0 0 0.8rem;
+  color: var(--accent);
+  margin: 0 0 0.8cqw;
+  letter-spacing: 0.08em;
+  font-size: 1.2cqw;
 }
 
 .slide-cover .lede,
 .slide-close .lede {
-  color: rgba(255, 255, 255, 0.82);
+  color: var(--muted-on-navy);
+  font-size: 1.55cqw;
+  margin: 0 0 1.4cqw;
+  max-width: 34em;
 }
 
 .slide-foot {
   display: flex;
   justify-content: space-between;
-  gap: 1rem;
-  margin-top: 1.8rem;
+  gap: 1.2cqw;
+  margin-top: auto;
+  margin-bottom: 0.6cqw;
   color: var(--gold);
+  position: relative;
+  z-index: 1;
+  font-family: var(--ui);
+  font-size: 1.15cqw;
+  letter-spacing: 0.08em;
 }
 
 .slide-top {
   display: flex;
   justify-content: space-between;
-  color: var(--sienna);
-  margin: 0 0 0.6rem;
+  color: var(--accent);
+  margin: 0 0 0.6cqw;
+  letter-spacing: 0.08em;
+  font-size: 1.2cqw;
+}
+
+.slide-content .slide-brand,
+.slide-quote .slide-brand {
+  position: absolute;
+  top: 4.8cqw;
+  right: 5.2cqw;
+  left: auto;
+  margin: 0;
+  z-index: 2;
+}
+
+.slide-content h2,
+.slide-quote h2,
+.slide-content .slide-top,
+.slide-quote .slide-top,
+.slide-quote blockquote {
+  padding-right: 10cqw;
 }
 
 .slide-content h2,
 .slide-quote h2 {
-  font-size: clamp(1.8rem, 3.4vw, 2.8rem);
-  margin: 0 0 0.9rem;
-  max-width: 16ch;
+  font-size: 3.05cqw;
+  margin: 0 0 1.1cqw;
+  max-width: 22ch;
+  color: var(--cream);
 }
 
 .slide-content .body,
 .slide-quote .body {
-  font-size: 1.2rem;
-  max-width: 34rem;
+  font-size: 1.9cqw;
+  max-width: 42em;
+  color: var(--snow);
+  line-height: 1.4;
 }
 
 .slide-quote blockquote {
   border: 0;
-  padding: 0;
+  padding-left: 0;
 }
 
 .slide-quote blockquote p {
-  font-size: clamp(1.8rem, 3.2vw, 2.6rem);
-  max-width: 18ch;
+  font-size: 2.7cqw;
+  max-width: 20ch;
+}
+
+.slide-quote cite {
+  font-size: 1.2cqw;
 }
 
 .slide .stat-row {
   margin-top: auto;
   border-top: 0;
   padding-top: 0;
+  gap: 1.1cqw;
+}
+
+.slide .stat-row li {
+  padding: 1.2cqw 1.3cqw 1.3cqw;
+  border-radius: 1.1cqw;
 }
 
 .slide .stat-row strong {
-  font-size: 2.6rem;
+  font-size: 2.5cqw;
+}
+
+.slide .stat-row span {
+  font-size: 1.1cqw;
 }
 
 .slide .bullet-list {
   margin-top: auto;
-  max-width: 36rem;
+  max-width: 42em;
+  gap: 0.7cqw;
+}
+
+.slide .bullet-list li {
+  font-size: 1.9cqw;
+  padding-left: 1.6cqw;
 }
 
 .deck.is-compact .slide {
   width: 100%;
   aspect-ratio: 16 / 9;
-  padding: 1.4rem 1.5rem;
-}
-
-.deck.is-compact .slide-cover h1 {
-  font-size: 2rem;
-}
-
-.deck.is-compact h2,
-.deck.is-compact blockquote p {
-  font-size: 1.35rem;
 }
 
 .proposal.is-compact h1 {
-  font-size: 2.1rem;
+  font-size: 1.7rem;
 }
 
 .proposal.is-compact .lede {
-  font-size: 1.05rem;
+  font-size: 0.95rem;
 }
 
 .print-root {
@@ -1039,7 +1176,7 @@ blockquote cite {
   .template-grid,
   .split,
   .cover-meta,
-  .stat-row,
+  .proposal .stat-row,
   .row-stat {
     grid-template-columns: 1fr;
   }
@@ -1049,49 +1186,12 @@ blockquote cite {
   }
 
   .proposal {
-    padding: 2rem 1.3rem 2.6rem;
+    padding: 1.6rem 1.2rem 2.1rem;
   }
 
   .proposal-section {
     grid-template-columns: 1fr;
     gap: 0.35rem;
-  }
-
-  .slide {
-    aspect-ratio: auto;
-    min-height: 22rem;
-    padding: 1.4rem 1.2rem 3.8rem;
-  }
-
-  .slide-cover,
-  .slide-close {
-    justify-content: flex-start;
-    padding-top: 5.2rem;
-  }
-
-  .slide-cover .slide-brand,
-  .slide-close .slide-brand {
-    top: 1.1rem;
-    left: 1.2rem;
-  }
-
-  .slide-cover h1,
-  .slide-close h2 {
-    font-size: 1.85rem;
-  }
-
-  .slide .cisco-footer {
-    left: 1.2rem;
-    right: 1.2rem;
-    font-size: 0.58rem;
-    flex-wrap: wrap;
-    gap: 0.25rem;
-  }
-
-  .slide-foot {
-    flex-direction: column;
-    align-items: flex-start;
-    margin-bottom: 0.4rem;
   }
 
   .topbar .primary {
@@ -1102,6 +1202,12 @@ blockquote cite {
 @media print {
   body {
     background: white;
+  }
+
+  .proposal,
+  .slide {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
   }
 
   .no-print,
