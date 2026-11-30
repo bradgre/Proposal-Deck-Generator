@@ -1,3 +1,4 @@
+import { PRODUCT_NAME } from '../brand'
 import { relativeTime } from '../format'
 import { TEMPLATES } from '../templates'
 import type { DeckDocument } from '../types'
@@ -21,7 +22,9 @@ export function Home({
     <div className="page home" data-testid="home">
       <header className="hero">
         <div className="hero-copy">
-          <p className="eyebrow">Clear Decks · Cisco Dark</p>
+          <p className="eyebrow" data-testid="product-name">
+            {PRODUCT_NAME} · Cisco Dark
+          </p>
           <h1 className="display">
             Write less.
             <br />

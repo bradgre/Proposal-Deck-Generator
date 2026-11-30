@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { PRODUCT_NAME } from './brand'
 import { Brief } from './components/Brief'
 import { Home } from './components/Home'
 import { Workspace } from './components/Workspace'
@@ -73,7 +74,7 @@ export default function App() {
   return (
     <div className={previewing ? 'app is-preview' : 'app'}>
       <aside className="spine no-print" aria-hidden="true">
-        <span>Cisco · Clear Decks</span>
+        <span data-testid="product-spine">{PRODUCT_NAME}</span>
       </aside>
       {screen.name === 'home' ? (
         <Home

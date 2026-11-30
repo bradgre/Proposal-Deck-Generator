@@ -1,4 +1,4 @@
-# Clear Decks
+# Cisco Security Proposal Generator
 
 Write a short brief or start from a sample. Edit in section cards. Switch between a Cisco Dark proposal and a 16:9 slide deck (official logo, navy slides, confidential footer). Print to PDF from the browser.
 
