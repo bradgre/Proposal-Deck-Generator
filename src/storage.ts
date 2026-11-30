@@ -1,3 +1,5 @@
+import { normalizeSection } from './table'
+import { uid } from './ids'
 import type { Classification, DeckDocument, Store } from './types'
 
 const KEY = 'clear-decks.v2'
@@ -27,7 +29,10 @@ function normalizeDocument(doc: DeckDocument): DeckDocument {
   const classification = allowed.includes(doc.classification)
     ? doc.classification
     : 'Cisco Confidential'
-  return { ...doc, classification }
+  const sections = Array.isArray(doc.sections)
+    ? doc.sections.map((section) => normalizeSection(section, uid()))
+    : []
+  return { ...doc, classification, sections }
 }
 
 export function saveStore(store: Store): void {

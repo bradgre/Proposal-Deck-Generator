@@ -1,6 +1,8 @@
 import { padIndex } from '../format'
+import { sectionHasContent } from '../table'
 import type { DeckDocument, Section } from '../types'
 import { CiscoFooter, CiscoLogo } from './CiscoBrand'
+import { SectionMedia } from './SectionMedia'
 
 type Props = {
   doc: DeckDocument
@@ -68,18 +70,6 @@ export function DeckView({ doc, compact = false }: Props) {
   )
 }
 
-function sectionHasContent(section: Section): boolean {
-  const bullets = section.bullets.map((item) => item.trim()).filter(Boolean)
-  const stats = section.stats.filter((item) => item.value.trim() || item.label.trim())
-  return Boolean(
-    section.title.trim() ||
-      section.body.trim() ||
-      section.quote.trim() ||
-      bullets.length ||
-      stats.length,
-  )
-}
-
 function DeckSlide({
   section,
   index,
@@ -131,6 +121,7 @@ function DeckSlide({
           ))}
         </ul>
       ) : null}
+      <SectionMedia section={section} />
       <CiscoFooter classification={classification} page={page} total={total} />
     </article>
   )

@@ -7,7 +7,7 @@ Drafts stay in this browser (localStorage). Sample templates are labeled. No acc
 ## Use it
 
 1. Open a sample (client proposal, project update, pitch, workshop) or start from a brief.
-2. Edit cover fields and section cards. Keep copy short — the preview is the product.
+2. Edit cover fields and section cards (story, list, numbers, table, chart, quote, close). Tables take product / SKU / qty / price rows; charts plot bar or line from that table or a label/value list. Keep copy short — the preview is the product.
 3. Toggle **Proposal** and **Deck**, then **Preview**.
 4. **Print** uses the browser print dialog (Save as PDF).
 

@@ -20,6 +20,8 @@ const ADD_KINDS: { id: SectionKind; label: string }[] = [
   { id: 'narrative', label: 'Story' },
   { id: 'list', label: 'List' },
   { id: 'stats', label: 'Numbers' },
+  { id: 'table', label: 'Table' },
+  { id: 'chart', label: 'Chart' },
   { id: 'quote', label: 'Quote' },
   { id: 'close', label: 'Close' },
 ]
@@ -238,6 +240,7 @@ export function Workspace({
                   className="ghost"
                   onClick={() => addSection(kind.id)}
                   disabled={doc.sections.length >= 12}
+                  data-testid={`add-${kind.id}`}
                 >
                   {kind.label}
                 </button>
