@@ -1,5 +1,6 @@
 import { applyKind, MAX_SERIES } from '../table'
 import type { ChartKind, ChartSource, ChartPoint, Section, SectionKind } from '../types'
+import { ArchitectureEditor } from './ArchitectureEditor'
 import { TableEditor } from './TableEditor'
 
 const KINDS: { id: SectionKind; label: string }[] = [
@@ -8,6 +9,7 @@ const KINDS: { id: SectionKind; label: string }[] = [
   { id: 'stats', label: 'Numbers' },
   { id: 'table', label: 'Table' },
   { id: 'chart', label: 'Chart' },
+  { id: 'architecture', label: 'Architecture' },
   { id: 'quote', label: 'Quote' },
   { id: 'close', label: 'Close' },
 ]
@@ -35,6 +37,7 @@ export function SectionCard({
   const showQuote = section.kind === 'quote'
   const showTable = section.kind === 'table' || section.kind === 'chart'
   const showChart = section.kind === 'chart'
+  const showArchitecture = section.kind === 'architecture'
   const bodyWarn = section.body.length > 280
 
   function patch(partial: Partial<Section>) {
@@ -358,6 +361,10 @@ export function SectionCard({
             </div>
           ) : null}
         </>
+      ) : null}
+
+      {showArchitecture ? (
+        <ArchitectureEditor section={section} onChange={patch} />
       ) : null}
 
       {showChart && section.chartSource === 'series' ? (

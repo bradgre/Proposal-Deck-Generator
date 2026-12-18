@@ -731,7 +731,7 @@ button:focus-visible {
 
 .card-head select {
   width: auto;
-  max-width: 10rem;
+  max-width: 12.5rem;
   padding: 0.35rem 0.55rem;
   font-size: 0.85rem;
 }
@@ -949,6 +949,171 @@ button:focus-visible {
   fill: var(--navy);
   stroke: var(--gold);
   stroke-width: 2;
+}
+
+.arch-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.arch-node-edit {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 0.85fr) 1fr 0.9fr auto;
+  gap: 0.4rem;
+  align-items: center;
+  margin-bottom: 0.4rem;
+}
+
+.arch-node-edit.is-layers {
+  grid-template-columns: minmax(9.2rem, 1fr) 1fr 0.9fr minmax(7rem, 0.9fr) auto;
+}
+
+.arch-icon-pick {
+  display: grid;
+  grid-template-columns: 1.7rem minmax(7.2rem, 1fr);
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.arch-icon-pick select {
+  min-width: 0;
+}
+
+.arch-icon-pick .arch-icon-wrap,
+.arch-icon-pick .arch-icon {
+  width: 1.7rem;
+  height: 1.7rem;
+}
+
+.arch-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.arch-icon {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.arch {
+  margin-top: 0.9rem;
+  width: 100%;
+}
+
+.arch-layers {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.arch-band {
+  display: grid;
+  grid-template-columns: 7.2rem 1fr;
+  gap: 0.7rem;
+  align-items: center;
+  background: var(--navy-card);
+  border: 1px solid rgba(161, 83, 160, 0.35);
+  border-radius: 10px;
+  padding: 0.55rem 0.7rem 0.6rem;
+}
+
+.arch-band-label {
+  margin: 0;
+  font-family: var(--ui);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.arch-nodes,
+.arch-icon-row {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 0.7rem 1rem;
+  align-items: flex-start;
+}
+
+.arch-nodes {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.arch-node,
+.arch-icon-row li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.25rem;
+  min-width: 4.4rem;
+  max-width: 7.2rem;
+}
+
+.arch-node .arch-icon-wrap,
+.arch-icon-row .arch-icon-wrap,
+.arch-tile .arch-icon-wrap {
+  width: 2.4rem;
+  height: 2.4rem;
+}
+
+.arch-node strong,
+.arch-icon-row strong,
+.arch-tile strong {
+  font-family: var(--ui);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--snow);
+  line-height: 1.25;
+}
+
+.arch-node span,
+.arch-icon-row span,
+.arch-tile span {
+  font-family: var(--ui);
+  font-size: 0.64rem;
+  color: var(--muted-on-navy);
+  line-height: 1.2;
+}
+
+.arch-capabilities {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
+  gap: 0.5rem;
+}
+
+.arch-tile {
+  display: grid;
+  grid-template-columns: 2.4rem 1fr;
+  gap: 0.55rem;
+  align-items: center;
+  background: var(--navy-card);
+  border: 1px solid var(--gold);
+  border-radius: 10px;
+  padding: 0.55rem 0.65rem;
+}
+
+.arch-tile-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.arch-icons {
+  padding: 0.4rem 0 0.1rem;
+}
+
+.arch-icon-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5.4rem, 1fr));
+  justify-items: center;
 }
 
 .add-row {
@@ -1345,7 +1510,8 @@ blockquote cite {
 }
 
 .slide-content .slide-brand,
-.slide-quote .slide-brand {
+.slide-quote .slide-brand,
+.slide-architecture .slide-brand {
   position: absolute;
   top: 4.8cqw;
   right: 5.2cqw;
@@ -1356,14 +1522,17 @@ blockquote cite {
 
 .slide-content h2,
 .slide-quote h2,
+.slide-architecture h2,
 .slide-content .slide-top,
 .slide-quote .slide-top,
+.slide-architecture .slide-top,
 .slide-quote blockquote {
   padding-right: 10cqw;
 }
 
 .slide-content h2,
-.slide-quote h2 {
+.slide-quote h2,
+.slide-architecture h2 {
   font-size: 3.05cqw;
   margin: 0 0 1.1cqw;
   max-width: 22ch;
@@ -1371,7 +1540,8 @@ blockquote cite {
 }
 
 .slide-content .body,
-.slide-quote .body {
+.slide-quote .body,
+.slide-architecture .body {
   font-size: 1.9cqw;
   max-width: 42em;
   color: var(--snow);
@@ -1457,6 +1627,106 @@ blockquote cite {
   width: 100%;
   height: 100%;
   max-height: 100%;
+}
+
+.slide-architecture h2 {
+  font-size: 2.5cqw;
+  margin: 0 0 0.7cqw;
+  max-width: 28ch;
+}
+
+.slide .arch {
+  margin-top: auto;
+  flex: 1;
+  min-height: 0;
+  padding-bottom: 0.4cqw;
+}
+
+.slide .arch-layers {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.7cqw;
+}
+
+.slide .arch-band {
+  flex: 1;
+  padding: 0.7cqw 1cqw;
+  gap: 1cqw;
+  grid-template-columns: 11cqw 1fr;
+  border-radius: 0.9cqw;
+}
+
+.slide .arch-band-label {
+  font-size: 1.15cqw;
+}
+
+.slide .arch-nodes {
+  gap: 0.8cqw 1.2cqw;
+}
+
+.slide .arch-node,
+.slide .arch-icon-row li {
+  min-width: 7cqw;
+  max-width: 12cqw;
+}
+
+.slide .arch-node .arch-icon-wrap,
+.slide .arch-icon-row .arch-icon-wrap,
+.slide .arch-tile .arch-icon-wrap {
+  width: 4.2cqw;
+  height: 4.2cqw;
+}
+
+.slide .arch-node strong,
+.slide .arch-icon-row strong,
+.slide .arch-tile strong {
+  font-size: 1.15cqw;
+}
+
+.slide .arch-node span,
+.slide .arch-icon-row span,
+.slide .arch-tile span {
+  font-size: 0.95cqw;
+}
+
+.slide .arch-capabilities {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7cqw;
+  align-content: stretch;
+}
+
+.slide .arch-tile {
+  padding: 0.8cqw 1cqw;
+  border-radius: 0.9cqw;
+  grid-template-columns: 4.2cqw minmax(0, 1fr);
+  gap: 0.9cqw;
+  min-height: 0;
+}
+
+.slide .arch-tile strong {
+  overflow-wrap: anywhere;
+}
+
+.slide .arch-icons {
+  display: flex;
+  align-items: center;
+}
+
+.slide .arch-icon-row {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  justify-items: center;
+  align-content: center;
+  gap: 1.6cqw 1.2cqw;
+}
+
+.slide .arch-icon-row li {
+  min-width: 0;
+  max-width: 12cqw;
 }
 
 .slide .chart-axis,
@@ -1563,6 +1833,20 @@ blockquote cite {
     max-height: none;
     margin-top: 1rem;
   }
+
+  .arch-band {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+
+  .arch-node-edit,
+  .arch-node-edit.is-layers {
+    grid-template-columns: 1fr;
+  }
+
+  .arch-capabilities {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media print {
@@ -1608,14 +1892,16 @@ blockquote cite {
   }
 
   .print-root .data-table,
-  .print-root .data-chart {
+  .print-root .data-chart,
+  .print-root .arch {
     break-inside: avoid;
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
   }
 
   .print-deck .slide .table-wrap,
-  .print-deck .slide .data-chart {
+  .print-deck .slide .data-chart,
+  .print-deck .slide .arch {
     max-height: 56%;
   }
 

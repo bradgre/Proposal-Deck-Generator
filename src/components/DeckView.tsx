@@ -86,7 +86,12 @@ function DeckSlide({
   const bullets = section.bullets.map((item) => item.trim()).filter(Boolean)
   const stats = section.stats.filter((item) => item.value.trim() || item.label.trim())
   const hasQuote = section.quote.trim().length > 0
-  const tone = section.kind === 'quote' ? 'slide-quote' : 'slide-content'
+  const tone =
+    section.kind === 'quote'
+      ? 'slide-quote'
+      : section.kind === 'architecture'
+        ? 'slide-architecture'
+        : 'slide-content'
 
   return (
     <article className={`slide ${tone}`}>

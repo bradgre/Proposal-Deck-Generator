@@ -6,6 +6,39 @@ export type SectionKind =
   | 'close'
   | 'table'
   | 'chart'
+  | 'architecture'
+
+export type ArchitectureLayout = 'layers' | 'capabilities' | 'icons'
+
+export const ARCHITECTURE_ICON_IDS = [
+  'user',
+  'device',
+  'switch',
+  'router',
+  'firewall',
+  'identity',
+  'cloud',
+  'server',
+  'app',
+  'endpoint',
+  'analytics',
+  'access',
+] as const
+
+export type ArchitectureIconId = (typeof ARCHITECTURE_ICON_IDS)[number]
+
+export type ArchitectureBand = {
+  id: string
+  label: string
+}
+
+export type ArchitectureNode = {
+  id: string
+  icon: ArchitectureIconId
+  label: string
+  note: string
+  band: string
+}
 
 export type Stat = {
   value: string
@@ -55,6 +88,9 @@ export type Section = {
   chartLabelColumn: string
   chartValueColumn: string
   chartSeries: ChartPoint[]
+  architectureLayout: ArchitectureLayout
+  architectureBands: ArchitectureBand[]
+  architectureNodes: ArchitectureNode[]
 }
 
 export const CLASSIFICATIONS = [
