@@ -20,4 +20,4 @@ npm run dev
 
 ## Public site
 
-Pushes to `main` publish the production build with GitHub Actions. The site is [https://bradgre.github.io/security-proposal-decks/](https://bradgre.github.io/security-proposal-decks/). Drafts still stay in each visitor's browser.
+Pushes to `main` publish the production build with GitHub Actions. The site is [https://bradgre.github.io/Proposal-Deck-Generator/](https://bradgre.github.io/Proposal-Deck-Generator/). Drafts still stay in each visitor's browser.
