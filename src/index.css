@@ -168,6 +168,54 @@ a {
   margin: 0;
 }
 
+.hero-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.hero-actions .brief-cta {
+  min-height: 0;
+}
+
+.quote-link {
+  text-align: left;
+  text-decoration: none;
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 1.15rem 1.4rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  color: inherit;
+}
+
+.quote-link .kicker {
+  color: var(--sienna);
+}
+
+.quote-link strong {
+  font-size: 1.7rem;
+}
+
+.quote-link p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.file-field input[type='file'] {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.95rem;
+  padding: 0.55rem;
+}
+
+.quote-error {
+  margin: 0;
+}
+
 .brief-cta {
   text-align: left;
   background: var(--cream);
@@ -228,6 +276,11 @@ a {
 .empty {
   margin: 0;
   color: var(--muted);
+}
+
+.empty a {
+  color: var(--ink);
+  text-underline-offset: 0.18em;
 }
 
 .template-grid {

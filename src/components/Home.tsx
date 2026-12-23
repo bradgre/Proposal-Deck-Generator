@@ -6,6 +6,7 @@ import type { DeckDocument } from '../types'
 type Props = {
   documents: DeckDocument[]
   onOpenBrief: () => void
+  onOpenQuote: () => void
   onOpenTemplate: (templateId: string) => void
   onOpenDoc: (id: string) => void
   onDeleteDoc: (id: string) => void
@@ -14,6 +15,7 @@ type Props = {
 export function Home({
   documents,
   onOpenBrief,
+  onOpenQuote,
   onOpenTemplate,
   onOpenDoc,
   onDeleteDoc,
@@ -35,17 +37,33 @@ export function Home({
             Official logo, navy slides, cyan accents, confidential footer.
           </p>
         </div>
-        <button
-          type="button"
-          className="brief-cta"
-          onClick={onOpenBrief}
-          data-testid="start-brief"
-        >
-          <span className="kicker">Start here</span>
-          <strong className="display">From a brief</strong>
-          <p>Title, audience, a few talking points. We turn them into cards.</p>
-          <span className="cta-arrow">Continue →</span>
-        </button>
+        <div className="hero-actions">
+          <button
+            type="button"
+            className="brief-cta"
+            onClick={onOpenBrief}
+            data-testid="start-brief"
+          >
+            <span className="kicker">Start here</span>
+            <strong className="display">From a brief</strong>
+            <p>Title, audience, a few talking points. We turn them into cards.</p>
+            <span className="cta-arrow">Continue →</span>
+          </button>
+          <a
+            className="quote-link"
+            href="#/quote"
+            data-testid="upload-quote"
+            onClick={(event) => {
+              event.preventDefault()
+              onOpenQuote()
+            }}
+          >
+            <span className="kicker">Uploader</span>
+            <strong className="display">From a quote</strong>
+            <p>Upload a spreadsheet. We put the numbers on the slides.</p>
+            <span className="cta-arrow">Upload →</span>
+          </a>
+        </div>
       </header>
 
       <section className="block">
@@ -78,7 +96,19 @@ export function Home({
           <p>Saved on this device only. Refresh will not wipe them.</p>
         </div>
         {documents.length === 0 ? (
-          <p className="empty">Nothing saved yet. Open a sample or start from a brief.</p>
+          <p className="empty">
+            Nothing saved yet. Open a sample, start from a brief, or{' '}
+            <a
+              href="#/quote"
+              onClick={(event) => {
+                event.preventDefault()
+                onOpenQuote()
+              }}
+            >
+              upload a quote
+            </a>
+            .
+          </p>
         ) : (
           <ul className="draft-list">
             {documents.map((doc) => (

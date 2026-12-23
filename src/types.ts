@@ -108,4 +108,5 @@ export type Output = 'proposal' | 'deck'
 export type Screen =
   | { name: 'home' }
   | { name: 'brief' }
+  | { name: 'quote' }
   | { name: 'work'; id: string; mode: Mode; output: Output }
