@@ -1,4 +1,5 @@
 import { PRODUCT_NAME } from '../brand'
+import { Chat } from './Chat'
 import { relativeTime } from '../format'
 import { TEMPLATES } from '../templates'
 import type { DeckDocument } from '../types'
@@ -8,6 +9,8 @@ type Props = {
   onOpenBrief: () => void
   onOpenQuote: () => void
   onOpenChat: () => void
+  onCreate: (doc: DeckDocument) => void
+  onOpenDeck: (id: string) => void
   onOpenTemplate: (templateId: string) => void
   onOpenDoc: (id: string) => void
   onDeleteDoc: (id: string) => void
@@ -18,6 +21,8 @@ export function Home({
   onOpenBrief,
   onOpenQuote,
   onOpenChat,
+  onCreate,
+  onOpenDeck,
   onOpenTemplate,
   onOpenDoc,
   onDeleteDoc,
@@ -39,6 +44,7 @@ export function Home({
             Official logo, navy slides, cyan accents, confidential footer.
           </p>
         </div>
+        <Chat embedded onCreate={onCreate} onOpenDeck={onOpenDeck} />
         <div className="hero-actions">
           <button
             type="button"
@@ -64,20 +70,6 @@ export function Home({
             <strong className="display">From a quote</strong>
             <p>Upload a spreadsheet. We put the numbers on the slides.</p>
             <span className="cta-arrow">Upload →</span>
-          </a>
-          <a
-            className="quote-link"
-            href="#/chat"
-            data-testid="start-chat"
-            onClick={(event) => {
-              event.preventDefault()
-              onOpenChat()
-            }}
-          >
-            <span className="kicker">Chat</span>
-            <strong className="display">With an agent</strong>
-            <p>Describe the customer and the offer. The chat builds the deck.</p>
-            <span className="cta-arrow">Talk →</span>
           </a>
         </div>
       </header>

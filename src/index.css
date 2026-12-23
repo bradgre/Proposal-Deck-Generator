@@ -143,10 +143,41 @@ a {
 
 .hero {
   display: grid;
-  grid-template-columns: 1.2fr 0.85fr;
-  gap: 3rem;
-  align-items: end;
-  margin-bottom: 4.5rem;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.9fr);
+  gap: 2rem 2.5rem;
+  align-items: start;
+  margin-bottom: 3rem;
+}
+
+.hero-actions {
+  grid-column: 1 / -1;
+}
+
+.chat-embed {
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  background: var(--cream);
+  padding: 1rem 1rem 0.85rem;
+}
+
+.chat-embed .chat-top .display {
+  margin: 0;
+  font-size: 1.55rem;
+}
+
+.chat-embed .chat-composer {
+  background: var(--cream);
+}
+
+.chat-embed .bubble.assistant,
+.chat-embed .bubble.deck {
+  background: white;
+}
+
+.chat-embed .chat-log {
+  min-height: 7.5rem;
+  max-height: 14rem;
+  margin-top: 0.75rem;
 }
 
 .eyebrow {
@@ -170,8 +201,13 @@ a {
 
 .hero-actions {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  flex-wrap: wrap;
   gap: 1rem;
+}
+
+.hero-actions > * {
+  flex: 1 1 16rem;
 }
 
 .hero-actions .brief-cta {

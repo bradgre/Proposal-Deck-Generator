@@ -84,6 +84,8 @@ export default function App() {
           onOpenBrief={() => go({ name: 'brief' })}
           onOpenQuote={() => go({ name: 'quote' })}
           onOpenChat={() => go({ name: 'chat' })}
+          onCreate={upsert}
+          onOpenDeck={(id) => go({ name: 'work', id, mode: 'edit', output: 'deck' })}
           onOpenTemplate={openTemplate}
           onOpenDoc={(id) => openDoc(id)}
           onDeleteDoc={deleteDoc}

@@ -13,15 +13,16 @@ type Bubble =
   | { id: string; role: 'deck'; text: string; docId: string }
 
 type Props = {
-  onCancel: () => void
+  onCancel?: () => void
   onCreate: (doc: DeckDocument) => void
   onOpenDeck: (id: string) => void
+  embedded?: boolean
 }
 
 const GREETING =
   'Tell me who this deck is for and what you want them to decide. I will ask a few questions, then build it.'
 
-export function Chat({ onCancel, onCreate, onOpenDeck }: Props) {
+export function Chat({ onCancel, onCreate, onOpenDeck, embedded = false }: Props) {
   const [bubbles, setBubbles] = useState<Bubble[]>([
     { id: 'greeting', role: 'assistant', text: GREETING },
   ])
@@ -106,15 +107,17 @@ export function Chat({ onCancel, onCreate, onOpenDeck }: Props) {
     }
   }
 
-  return (
-    <div className="page chat-shell" data-testid="chat-page">
+  const panel = (
+    <>
       <header className="chat-top">
-        <button type="button" className="text-btn" onClick={onCancel}>
-          ← All drafts
-        </button>
+        {onCancel ? (
+          <button type="button" className="text-btn" onClick={onCancel}>
+            ← All drafts
+          </button>
+        ) : null}
         <div>
-          <p className="eyebrow">Build with chat</p>
-          <h1 className="display">Describe the deck.</h1>
+          <p className="eyebrow">Chat</p>
+          <h2 className="display">{embedded ? 'Build a deck' : 'Describe the deck.'}</h2>
         </div>
         <button type="button" className="ghost" onClick={() => setShowKey((open) => !open)}>
           {hasKey ? 'API key saved' : 'Add API key'}
@@ -216,6 +219,20 @@ export function Chat({ onCancel, onCreate, onOpenDeck }: Props) {
       <p className="chat-note">
         The conversation is sent to xAI so Grok can draft the deck. It is not stored on this website.
       </p>
+    </>
+  )
+
+  if (embedded) {
+    return (
+      <section className="chat-embed" data-testid="chat-page">
+        {panel}
+      </section>
+    )
+  }
+
+  return (
+    <div className="page chat-shell" data-testid="chat-page">
+      {panel}
     </div>
   )
 }
