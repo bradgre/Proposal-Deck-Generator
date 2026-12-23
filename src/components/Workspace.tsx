@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { PRODUCT_NAME } from '../brand'
 import { emptySection } from '../templates'
 import { CLASSIFICATIONS } from '../types'
@@ -36,6 +36,9 @@ export function Workspace({
   onChange,
   onBack,
 }: Props) {
+  const [exporting, setExporting] = useState<'pptx' | 'pdf' | null>(null)
+  const [exportError, setExportError] = useState('')
+
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
       if (event.key === 'Escape' && mode === 'preview') onMode('edit')
@@ -43,6 +46,19 @@ export function Workspace({
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [mode, onMode])
+
+  async function download(kind: 'pptx' | 'pdf') {
+    setExportError('')
+    setExporting(kind)
+    try {
+      const { downloadDocument } = await import('../exportDocument')
+      await downloadDocument(doc, output, kind)
+    } catch {
+      setExportError('Could not create that file. Try again.')
+    } finally {
+      setExporting(null)
+    }
+  }
 
   function patch(partial: Partial<DeckDocument>) {
     onChange({ ...doc, ...partial, updatedAt: Date.now() })
@@ -141,14 +157,40 @@ export function Workspace({
             Preview
           </button>
         </div>
-        <button
-          type="button"
-          className="primary"
-          onClick={() => window.print()}
-          data-testid="print"
-        >
-          Print
-        </button>
+        <div className="export-actions">
+          <button
+            type="button"
+            className="ghost"
+            onClick={() => void download('pptx')}
+            disabled={exporting !== null}
+            data-testid="download-pptx"
+          >
+            {exporting === 'pptx' ? 'Saving…' : 'PowerPoint'}
+          </button>
+          <button
+            type="button"
+            className="ghost"
+            onClick={() => void download('pdf')}
+            disabled={exporting !== null}
+            data-testid="download-pdf"
+          >
+            {exporting === 'pdf' ? 'Saving…' : 'PDF'}
+          </button>
+          <button
+            type="button"
+            className="primary"
+            onClick={() => window.print()}
+            data-testid="print"
+            disabled={exporting !== null}
+          >
+            Print
+          </button>
+          {exportError ? (
+            <p className="export-error" role="alert" data-testid="export-error">
+              {exportError}
+            </p>
+          ) : null}
+        </div>
       </header>
 
       {doc.isSample ? (

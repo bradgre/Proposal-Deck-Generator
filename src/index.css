@@ -607,6 +607,27 @@ button:focus-visible {
   color: var(--muted);
 }
 
+.export-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.45rem;
+  margin-left: auto;
+}
+
+.export-actions .primary {
+  margin-left: 0;
+}
+
+.export-error {
+  flex: 1 0 100%;
+  margin: 0;
+  text-align: right;
+  font-size: 0.8rem;
+  color: var(--ink);
+}
+
 .seg {
   display: flex;
   background: var(--cream);
