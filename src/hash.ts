@@ -6,6 +6,7 @@ export function parseHash(hash = location.hash): Screen {
   if (parts.length === 0) return { name: 'home' }
   if (parts[0] === 'brief') return { name: 'brief' }
   if (parts[0] === 'quote') return { name: 'quote' }
+  if (parts[0] === 'chat') return { name: 'chat' }
   const id = parts[0]
   if (!id) return { name: 'home' }
   const mode: Mode = parts[1] === 'preview' ? 'preview' : 'edit'
@@ -17,5 +18,6 @@ export function toHash(screen: Screen): string {
   if (screen.name === 'home') return '#/'
   if (screen.name === 'brief') return '#/brief'
   if (screen.name === 'quote') return '#/quote'
+  if (screen.name === 'chat') return '#/chat'
   return `#/${screen.id}/${screen.mode}/${screen.output}`
 }

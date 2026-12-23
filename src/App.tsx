@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { PRODUCT_NAME } from './brand'
 import { Brief } from './components/Brief'
+import { Chat } from './components/Chat'
 import { Home } from './components/Home'
 import { QuoteUpload } from './components/QuoteUpload'
 import { Workspace } from './components/Workspace'
@@ -82,6 +83,7 @@ export default function App() {
           documents={store.documents}
           onOpenBrief={() => go({ name: 'brief' })}
           onOpenQuote={() => go({ name: 'quote' })}
+          onOpenChat={() => go({ name: 'chat' })}
           onOpenTemplate={openTemplate}
           onOpenDoc={(id) => openDoc(id)}
           onDeleteDoc={deleteDoc}
@@ -94,6 +96,13 @@ export default function App() {
             upsert(doc)
             go({ name: 'work', id: doc.id, mode: 'edit', output: 'deck' })
           }}
+        />
+      ) : null}
+      {screen.name === 'chat' ? (
+        <Chat
+          onCancel={() => go({ name: 'home' })}
+          onCreate={upsert}
+          onOpenDeck={(id) => go({ name: 'work', id, mode: 'edit', output: 'deck' })}
         />
       ) : null}
       {screen.name === 'brief' ? (

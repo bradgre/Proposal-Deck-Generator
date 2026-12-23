@@ -1587,3 +1587,134 @@ blockquote cite {
     margin: 12mm;
   }
 }
+
+.chat-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  max-width: 860px;
+}
+
+.chat-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.8rem 1rem;
+}
+
+.chat-top .display {
+  margin: 0.15rem 0 0;
+  font-size: 2.3rem;
+}
+
+.chat-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.7rem;
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--cream);
+}
+
+.chat-key label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1;
+  min-width: 16rem;
+  font-size: 0.82rem;
+}
+
+.chat-key input {
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 0.65rem 0.75rem;
+  background: white;
+}
+
+.chat-key p {
+  margin: 0;
+  flex: 1 0 100%;
+  color: var(--muted);
+}
+
+.chat-log {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.2rem;
+  overflow: auto;
+  min-height: 16rem;
+}
+
+.bubble {
+  max-width: 38rem;
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border-radius: 16px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.bubble.user {
+  align-self: flex-end;
+  background: var(--navy);
+  color: var(--snow);
+}
+
+.bubble.assistant,
+.bubble.deck {
+  align-self: flex-start;
+  background: var(--cream);
+  border: 1px solid var(--rule);
+}
+
+.bubble.deck {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+
+.bubble.deck p {
+  margin: 0;
+}
+
+.chat-composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.55rem;
+  position: sticky;
+  bottom: 0;
+  padding-top: 0.8rem;
+  background: var(--paper);
+}
+
+.chat-composer textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 3.2rem;
+  max-height: 8rem;
+  resize: vertical;
+  border-radius: 12px;
+  border: 1px solid var(--rule);
+  padding: 0.7rem 0.8rem;
+  background: var(--cream);
+}
+
+.chat-error,
+.chat-note {
+  margin: 0.45rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.chat-error {
+  color: var(--ink);
+}

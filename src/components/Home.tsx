@@ -7,6 +7,7 @@ type Props = {
   documents: DeckDocument[]
   onOpenBrief: () => void
   onOpenQuote: () => void
+  onOpenChat: () => void
   onOpenTemplate: (templateId: string) => void
   onOpenDoc: (id: string) => void
   onDeleteDoc: (id: string) => void
@@ -16,6 +17,7 @@ export function Home({
   documents,
   onOpenBrief,
   onOpenQuote,
+  onOpenChat,
   onOpenTemplate,
   onOpenDoc,
   onDeleteDoc,
@@ -63,6 +65,20 @@ export function Home({
             <p>Upload a spreadsheet. We put the numbers on the slides.</p>
             <span className="cta-arrow">Upload →</span>
           </a>
+          <a
+            className="quote-link"
+            href="#/chat"
+            data-testid="start-chat"
+            onClick={(event) => {
+              event.preventDefault()
+              onOpenChat()
+            }}
+          >
+            <span className="kicker">Chat</span>
+            <strong className="display">With an agent</strong>
+            <p>Describe the customer and the offer. The chat builds the deck.</p>
+            <span className="cta-arrow">Talk →</span>
+          </a>
         </div>
       </header>
 
@@ -97,7 +113,17 @@ export function Home({
         </div>
         {documents.length === 0 ? (
           <p className="empty">
-            Nothing saved yet. Open a sample, start from a brief, or{' '}
+            Nothing saved yet. Open a sample, start from a brief,{' '}
+            <a
+              href="#/chat"
+              onClick={(event) => {
+                event.preventDefault()
+                onOpenChat()
+              }}
+            >
+              talk it through
+            </a>
+            , or{' '}
             <a
               href="#/quote"
               onClick={(event) => {

@@ -109,4 +109,5 @@ export type Screen =
   | { name: 'home' }
   | { name: 'brief' }
   | { name: 'quote' }
+  | { name: 'chat' }
   | { name: 'work'; id: string; mode: Mode; output: Output }
