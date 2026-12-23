@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { PRODUCT_NAME } from './brand'
 import { Brief } from './components/Brief'
 import { Home } from './components/Home'
+import { QuoteUpload } from './components/QuoteUpload'
 import { Workspace } from './components/Workspace'
 import { documentFromBrief } from './brief'
 import { parseHash, toHash } from './hash'
@@ -80,9 +81,19 @@ export default function App() {
         <Home
           documents={store.documents}
           onOpenBrief={() => go({ name: 'brief' })}
+          onOpenQuote={() => go({ name: 'quote' })}
           onOpenTemplate={openTemplate}
           onOpenDoc={(id) => openDoc(id)}
           onDeleteDoc={deleteDoc}
+        />
+      ) : null}
+      {screen.name === 'quote' ? (
+        <QuoteUpload
+          onCancel={() => go({ name: 'home' })}
+          onCreate={(doc) => {
+            upsert(doc)
+            go({ name: 'work', id: doc.id, mode: 'edit', output: 'deck' })
+          }}
         />
       ) : null}
       {screen.name === 'brief' ? (
