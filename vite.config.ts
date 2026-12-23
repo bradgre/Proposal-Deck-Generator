@@ -1,7 +1,7 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
-// GitHub Pages publishes this repo at /clear-decks/. Local dev leaves the
+// GitHub Pages publishes this repo at /Proposal-Deck-Generator/. Local dev leaves the
 // variable unset and stays at the site root.
 const pagesBase = process.env.VITE_BASE_PATH?.trim()
 const base = pagesBase

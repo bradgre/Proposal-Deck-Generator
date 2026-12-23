@@ -1,4 +1,4 @@
-# Cisco Security Proposal Generator
+# Security Proposal Decks
 
 Write a short brief or start from a sample. Edit in section cards. Switch between a Cisco Dark proposal and a 16:9 slide deck (official logo, navy slides, confidential footer). Print to PDF from the browser.
 
@@ -20,4 +20,4 @@ npm run dev
 
 ## Public site
 
-Pushes to `main` publish the production build with GitHub Actions. The site is [https://bradgre.github.io/clear-decks/](https://bradgre.github.io/clear-decks/). Drafts still stay in each visitor's browser.
+Pushes to `main` publish the production build with GitHub Actions. The site is [https://bradgre.github.io/Proposal-Deck-Generator/](https://bradgre.github.io/Proposal-Deck-Generator/). Drafts still stay in each visitor's browser.
