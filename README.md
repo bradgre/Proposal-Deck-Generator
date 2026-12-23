@@ -17,3 +17,7 @@ Drafts stay in this browser (localStorage). Sample templates are labeled. No acc
 npm install
 npm run dev
 ```
+
+## Public site
+
+Pushes to `main` publish the production build with GitHub Actions. The site is [https://bradgre.github.io/clear-decks/](https://bradgre.github.io/clear-decks/). Drafts still stay in each visitor's browser.
