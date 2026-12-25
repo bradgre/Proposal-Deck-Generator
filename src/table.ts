@@ -1,3 +1,8 @@
+import {
+  architectureHasContent,
+  emptyArchitecture,
+  normalizeArchitecture,
+} from './architecture'
 import { uid } from './ids'
 import type {
   ChartKind,
@@ -24,6 +29,7 @@ const KINDS: SectionKind[] = [
   'close',
   'table',
   'chart',
+  'architecture',
 ]
 
 export function emptyRow(columns: TableColumn[]): TableRow {
@@ -205,6 +211,7 @@ export function sectionHasContent(section: Section): boolean {
   )
   const table = tableHasContent(section.table)
   const chart = chartPointsFromSection(section).length > 0
+  const architecture = architectureHasContent(section.architectureNodes)
   return Boolean(
     section.title.trim() ||
       section.body.trim() ||
@@ -212,7 +219,8 @@ export function sectionHasContent(section: Section): boolean {
       bullets.length ||
       stats.length ||
       (section.kind === 'table' && table) ||
-      (section.kind === 'chart' && (chart || table)),
+      (section.kind === 'chart' && (chart || table)) ||
+      (section.kind === 'architecture' && architecture),
   )
 }
 
@@ -312,6 +320,7 @@ export function normalizeSection(raw: unknown, fallbackId: string): Section {
     chartLabelColumn: labelColumn,
     chartValueColumn: valueColumn,
     chartSeries: series,
+    ...normalizeArchitecture(input),
   }
 }
 
@@ -337,6 +346,15 @@ export function applyKind(section: Section, kind: SectionKind): Section {
   if (kind === 'chart' && next.chartSeries.length === 0) {
     next.chartSeries = emptySeries()
   }
+  if (
+    kind === 'architecture' &&
+    !architectureHasContent(next.architectureNodes)
+  ) {
+    const seeded = emptyArchitecture()
+    next.architectureLayout = seeded.architectureLayout
+    next.architectureBands = seeded.architectureBands
+    next.architectureNodes = seeded.architectureNodes
+  }
   return next
 }
 
@@ -348,6 +366,9 @@ export function visualDefaults(): Pick<
   | 'chartLabelColumn'
   | 'chartValueColumn'
   | 'chartSeries'
+  | 'architectureLayout'
+  | 'architectureBands'
+  | 'architectureNodes'
 > {
   const table = emptyTable()
   return {
@@ -360,6 +381,7 @@ export function visualDefaults(): Pick<
       table.columns[table.columns.length - 1]?.id ??
       '',
     chartSeries: [],
+    ...emptyArchitecture(),
   }
 }
 

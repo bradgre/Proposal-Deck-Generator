@@ -1,6 +1,11 @@
 import { jsPDF } from 'jspdf'
 import PptxGenJS from 'pptxgenjs'
 import {
+  architectureHasContent,
+  nodesForBand,
+  unassignedNodes,
+} from './architecture'
+import {
   chartPointsFromSection,
   chartUsesMoney,
   columnTotals,
@@ -9,7 +14,7 @@ import {
   sectionHasContent,
   tableHasContent,
 } from './table'
-import type { DeckDocument, Output, Section } from './types'
+import type { ArchitectureLayout, DeckDocument, Output, Section } from './types'
 
 const NAVY = '07182D'
 const SNOW = 'F4F8FB'
@@ -19,6 +24,7 @@ const MUTED = 'B4B9C0'
 const FOOTER = 'AFC3D3'
 const CARD = '0A1A3D'
 const BAND = '0E2B44'
+const MAGENTA = 'A153A0'
 const FONT = 'Arial'
 const MAX_SECTIONS = 40
 const MAX_BYTES = 20_000_000
@@ -407,6 +413,11 @@ function drawPptxSection(
     )
     return
   }
+  const architecture = architectureBlocks(section)
+  if (architecture && y < bottom - 0.8) {
+    drawPptxArchitecture(slide, pptx, architecture, 0.5, y, width, bottom - y)
+    return
+  }
   const body = plain(section.body, 900)
   if (body && y < bottom - 0.4) {
     const h = Math.min(1.5, textHeight(body, width, 15))
@@ -682,6 +693,11 @@ function drawPdfSection(
     drawPdfChart(pdf, chart, 0.5, y, width, bottom - y)
     return
   }
+  const architecture = architectureBlocks(section)
+  if (architecture && y < bottom - 0.8) {
+    drawPdfArchitecture(pdf, architecture, 0.5, y, width, bottom - y)
+    return
+  }
   const body = plain(section.body, 900)
   if (body && y < bottom - 0.3) {
     pdf.setFontSize(12)
@@ -872,4 +888,212 @@ function chartSeries(section: Section): {
     values: points.map((point) => point.value),
     money: chartUsesMoney(section),
   }
+}
+
+type ArchNode = { label: string; note: string }
+type ArchBand = { label: string; nodes: ArchNode[] }
+type ArchBlocks = { layout: ArchitectureLayout; bands: ArchBand[] }
+
+function architectureBlocks(section: Section): ArchBlocks | null {
+  if (section.kind !== 'architecture') return null
+  const live = section.architectureNodes.filter(
+    (node) => node.label.trim() || node.note.trim(),
+  )
+  if (!architectureHasContent(live)) return null
+  const layout = section.architectureLayout
+  if (layout === 'layers') {
+    const labeled = section.architectureBands.filter((band) => band.label.trim())
+    const bands = labeled
+      .map((band) => ({
+        label: plain(band.label, 40),
+        nodes: nodesForBand(live, band.id).map((node) => ({
+          label: plain(node.label, 40) || '—',
+          note: plain(node.note, 80),
+        })),
+      }))
+      .filter((band) => band.nodes.length > 0)
+    const extra = unassignedNodes(live, section.architectureBands).map((node) => ({
+      label: plain(node.label, 40) || '—',
+      note: plain(node.note, 80),
+    }))
+    if (extra.length > 0) bands.push({ label: '', nodes: extra })
+    return bands.length ? { layout, bands } : null
+  }
+  return {
+    layout,
+    bands: [
+      {
+        label: '',
+        nodes: live.slice(0, 12).map((node) => ({
+          label: plain(node.label, 40) || '—',
+          note: plain(node.note, 80),
+        })),
+      },
+    ],
+  }
+}
+
+function drawPptxArchitecture(
+  slide: PptxSlide,
+  pptx: PptxGenJS,
+  architecture: ArchBlocks,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+) {
+  if (architecture.layout === 'layers') {
+    const rowH = Math.min(1.2, Math.max(0.7, h / architecture.bands.length - 0.06))
+    architecture.bands.forEach((band, index) => {
+      const top = y + index * (rowH + 0.06)
+      if (top + 0.5 > y + h) return
+      slide.addShape(pptx.ShapeType.roundRect, {
+        x,
+        y: top,
+        w,
+        h: rowH,
+        fill: { color: CARD },
+        line: { color: GOLD, width: 0.75 },
+        rectRadius: 0.06,
+      })
+      const labelW = band.label ? 1.55 : 0.08
+      if (band.label) {
+        slide.addText(band.label, {
+          x: x + 0.08,
+          y: top + 0.08,
+          w: 1.4,
+          h: rowH - 0.16,
+          fontFace: FONT,
+          fontSize: 10,
+          color: ACCENT,
+          valign: 'middle',
+          margin: 0,
+        })
+      }
+      const nodeW = Math.max(0.7, (w - labelW - 0.12) / Math.max(band.nodes.length, 1))
+      band.nodes.forEach((node, nodeIndex) => {
+        slide.addText(
+          [
+            { text: node.label, options: { breakLine: true, bold: true, fontSize: 11 } },
+            { text: node.note, options: { fontSize: 9, color: MUTED } },
+          ],
+          {
+            x: x + labelW + nodeIndex * nodeW,
+            y: top + 0.1,
+            w: nodeW - 0.06,
+            h: rowH - 0.2,
+            fontFace: FONT,
+            color: 'FFFFFF',
+            margin: 0,
+            valign: 'middle',
+            fit: 'shrink',
+          },
+        )
+      })
+    })
+    return
+  }
+  const cols = architecture.layout === 'icons' ? Math.min(5, architecture.bands[0]?.nodes.length || 1) : 2
+  const nodes = architecture.bands[0]?.nodes ?? []
+  const rows = Math.max(1, Math.ceil(nodes.length / cols))
+  const gap = 0.08
+  const cellW = (w - gap * (cols - 1)) / cols
+  const cellH = Math.min(1.35, (h - gap * (rows - 1)) / rows)
+  nodes.forEach((node, index) => {
+    const col = index % cols
+    const row = Math.floor(index / cols)
+    const left = x + col * (cellW + gap)
+    const top = y + row * (cellH + gap)
+    if (top + 0.4 > y + h) return
+    slide.addShape(pptx.ShapeType.roundRect, {
+      x: left,
+      y: top,
+      w: cellW,
+      h: cellH,
+      fill: { color: CARD },
+      line: { color: architecture.layout === 'icons' ? MAGENTA : GOLD, width: 0.75 },
+      rectRadius: 0.06,
+    })
+    slide.addText(
+      [
+        { text: node.label, options: { breakLine: true, bold: true, fontSize: 12 } },
+        { text: node.note, options: { fontSize: 10, color: MUTED } },
+      ],
+      {
+        x: left + 0.1,
+        y: top + 0.1,
+        w: cellW - 0.2,
+        h: cellH - 0.2,
+        fontFace: FONT,
+        color: 'FFFFFF',
+        margin: 0,
+        valign: 'middle',
+        fit: 'shrink',
+      },
+    )
+  })
+}
+
+function drawPdfArchitecture(
+  pdf: jsPDF,
+  architecture: ArchBlocks,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+) {
+  if (architecture.layout === 'layers') {
+    const rowH = Math.min(1.05, Math.max(0.62, h / architecture.bands.length - 0.05))
+    architecture.bands.forEach((band, index) => {
+      const top = y + index * (rowH + 0.05)
+      if (top + 0.4 > y + h) return
+      pdf.setFillColor(10, 26, 61)
+      pdf.setDrawColor(0, 188, 235)
+      pdf.roundedRect(x, top, w, rowH, 0.05, 0.05, 'FD')
+      const labelW = band.label ? 1.5 : 0.08
+      if (band.label) {
+        pdf.setFontSize(9)
+        pdf.setTextColor(2, 200, 255)
+        pdf.text(band.label, x + 0.1, top + rowH * 0.55, { maxWidth: 1.35 })
+      }
+      const nodeW = Math.max(0.7, (w - labelW - 0.1) / Math.max(band.nodes.length, 1))
+      band.nodes.forEach((node, nodeIndex) => {
+        const left = x + labelW + nodeIndex * nodeW
+        pdf.setTextColor(255, 255, 255)
+        pdf.setFontSize(10)
+        pdf.text(node.label, left, top + 0.32, { maxWidth: nodeW - 0.08 })
+        if (node.note) {
+          pdf.setTextColor(180, 185, 192)
+          pdf.setFontSize(8)
+          pdf.text(node.note, left, top + 0.52, { maxWidth: nodeW - 0.08 })
+        }
+      })
+    })
+    return
+  }
+  const cols = architecture.layout === 'icons' ? Math.min(5, architecture.bands[0]?.nodes.length || 1) : 2
+  const nodes = architecture.bands[0]?.nodes ?? []
+  const rows = Math.max(1, Math.ceil(nodes.length / cols))
+  const gap = 0.08
+  const cellW = (w - gap * (cols - 1)) / cols
+  const cellH = Math.min(1.15, (h - gap * (rows - 1)) / rows)
+  nodes.forEach((node, index) => {
+    const col = index % cols
+    const row = Math.floor(index / cols)
+    const left = x + col * (cellW + gap)
+    const top = y + row * (cellH + gap)
+    if (top + 0.35 > y + h) return
+    pdf.setFillColor(10, 26, 61)
+    if (architecture.layout === 'icons') pdf.setDrawColor(161, 83, 160)
+    else pdf.setDrawColor(0, 188, 235)
+    pdf.roundedRect(left, top, cellW, cellH, 0.05, 0.05, 'FD')
+    pdf.setTextColor(255, 255, 255)
+    pdf.setFontSize(11)
+    pdf.text(node.label, left + 0.1, top + 0.38, { maxWidth: cellW - 0.18 })
+    if (node.note) {
+      pdf.setTextColor(180, 185, 192)
+      pdf.setFontSize(8)
+      pdf.text(node.note, left + 0.1, top + 0.6, { maxWidth: cellW - 0.18 })
+    }
+  })
 }

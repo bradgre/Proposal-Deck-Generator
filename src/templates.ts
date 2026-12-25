@@ -1,3 +1,4 @@
+import { cloneArchitecture, emptyNode } from './architecture'
 import { uid } from './ids'
 import { applyKind, cloneTable, makeTable, visualDefaults } from './table'
 import type { DeckDocument, Section, Template } from './types'
@@ -66,6 +67,81 @@ function northwindPriceTable() {
   )
 }
 
+function northwindArchitecture() {
+  const bands = [
+    { id: uid(), label: 'Clinic / Branch' },
+    { id: uid(), label: 'WAN' },
+    { id: uid(), label: 'On-prem DC' },
+  ]
+  return {
+    architectureLayout: 'layers' as const,
+    architectureBands: bands,
+    architectureNodes: [
+      emptyNode({
+        icon: 'user',
+        label: 'Clinician',
+        note: 'Trusted device',
+        band: bands[0]?.id ?? '',
+      }),
+      emptyNode({
+        icon: 'device',
+        label: 'Clinic PC',
+        band: bands[0]?.id ?? '',
+      }),
+      emptyNode({
+        icon: 'switch',
+        label: 'Access Switch',
+        band: bands[0]?.id ?? '',
+      }),
+      emptyNode({
+        icon: 'router',
+        label: 'SD-WAN Router',
+        band: bands[1]?.id ?? '',
+      }),
+      emptyNode({
+        icon: 'firewall',
+        label: 'Secure Firewall',
+        note: 'FTD',
+        band: bands[2]?.id ?? '',
+      }),
+      emptyNode({
+        icon: 'identity',
+        label: 'ISE + Duo',
+        band: bands[2]?.id ?? '',
+      }),
+      emptyNode({
+        icon: 'app',
+        label: 'Epic',
+        note: 'Private application',
+        band: bands[2]?.id ?? '',
+      }),
+    ],
+  }
+}
+
+function secureAccessCapabilities() {
+  return {
+    architectureLayout: 'capabilities' as const,
+    architectureBands: [] as { id: string; label: string }[],
+    architectureNodes: [
+      emptyNode({ icon: 'firewall', label: 'Layer 7 Firewall' }),
+      emptyNode({ icon: 'access', label: 'Remote Browser Isolation' }),
+      emptyNode({ icon: 'firewall', label: 'Intrusion Prevention (IPS)' }),
+      emptyNode({ icon: 'cloud', label: 'DNS Security' }),
+      emptyNode({ icon: 'analytics', label: 'Multi-mode DLP' }),
+      emptyNode({ icon: 'cloud', label: 'CASB' }),
+      emptyNode({ icon: 'endpoint', label: 'Anti-Malware' }),
+      emptyNode({
+        icon: 'access',
+        label: 'Remote Access',
+        note: 'VPNaaS & ZTNA',
+      }),
+      emptyNode({ icon: 'analytics', label: 'Digital Experience Monitoring' }),
+      emptyNode({ icon: 'access', label: 'Secure Web Gateway' }),
+    ],
+  }
+}
+
 function northwindMixTable() {
   return makeTable(
     [
@@ -111,6 +187,12 @@ export const TEMPLATES: Template[] = [
             'ThousandEyes on the paths that matter to Epic and imaging, so outages show up before the help desk does.',
             'A 90-day operating cadence with your network and IAM leads, not a slideware handoff.',
           ],
+        }),
+        section({
+          kind: 'architecture',
+          kicker: 'Architecture',
+          title: 'Clinic traffic stays on-site until it needs Epic.',
+          ...northwindArchitecture(),
         }),
         section({
           kind: 'stats',
@@ -309,6 +391,12 @@ export const TEMPLATES: Template[] = [
           ],
         }),
         section({
+          kind: 'architecture',
+          kicker: 'Capability map',
+          title: 'Cisco Secure Access services on the table.',
+          ...secureAccessCapabilities(),
+        }),
+        section({
           kind: 'stats',
           kicker: 'Shape of the days',
           title: 'Short plenaries. Long tables. No slide karaoke.',
@@ -357,6 +445,7 @@ export function cloneTemplate(templateId: string): DeckDocument | null {
     sampleLabel: template.label,
     sections: template.document.sections.map((item) => {
       const { table, idMap } = cloneTable(item.table)
+      const architecture = cloneArchitecture(item)
       return {
         ...item,
         id: uid(),
@@ -371,6 +460,7 @@ export function cloneTemplate(templateId: string): DeckDocument | null {
           table.columns[table.columns.length - 1]?.id ??
           '',
         chartSeries: item.chartSeries.map((point) => ({ ...point })),
+        ...architecture,
       }
     }),
     createdAt: now,

@@ -1,9 +1,32 @@
+import {
+  isArchitectureIcon,
+  isArchitectureLayout,
+  MAX_ARCH_BANDS,
+  MAX_ARCH_NODES,
+} from './architecture'
 import { uid } from './ids'
 import { emptySection } from './templates'
 import { makeTable, sectionHasContent } from './table'
-import { CLASSIFICATIONS, type Classification, type DeckDocument, type Section, type SectionKind } from './types'
+import {
+  CLASSIFICATIONS,
+  type ArchitectureBand,
+  type ArchitectureNode,
+  type Classification,
+  type DeckDocument,
+  type Section,
+  type SectionKind,
+} from './types'
 
-const KINDS: SectionKind[] = ['narrative', 'list', 'stats', 'quote', 'close', 'table', 'chart']
+const KINDS: SectionKind[] = [
+  'narrative',
+  'list',
+  'stats',
+  'quote',
+  'close',
+  'table',
+  'chart',
+  'architecture',
+]
 
 export function documentFromAgent(raw: unknown): DeckDocument {
   const input = objectRecord(raw)
@@ -82,6 +105,14 @@ function sectionFrom(raw: unknown): Section | null {
     section.chartSource = 'series'
     section.chartSeries = pointsFrom(item.chartPoints)
   }
+  if (kind === 'architecture') {
+    const parsed = architectureFrom(item)
+    if (parsed) {
+      section.architectureLayout = parsed.architectureLayout
+      section.architectureBands = parsed.architectureBands
+      section.architectureNodes = parsed.architectureNodes
+    }
+  }
   return section
 }
 
@@ -123,6 +154,59 @@ function pointsFrom(raw: unknown): { label: string; value: string }[] {
     if (label || value) points.push({ label, value })
   }
   return points
+}
+
+function architectureFrom(item: Record<string, unknown>): {
+  architectureLayout: Section['architectureLayout']
+  architectureBands: ArchitectureBand[]
+  architectureNodes: ArchitectureNode[]
+} | null {
+  const architectureLayout = isArchitectureLayout(item.architectureLayout)
+    ? item.architectureLayout
+    : 'layers'
+  const architectureBands = bandsFrom(item.architectureBands)
+  const architectureNodes = nodesFrom(item.architectureNodes, architectureBands)
+  if (architectureNodes.length === 0) return null
+  return { architectureLayout, architectureBands, architectureNodes }
+}
+
+function bandsFrom(raw: unknown): ArchitectureBand[] {
+  if (!Array.isArray(raw)) return []
+  const bands: ArchitectureBand[] = []
+  for (const item of raw.slice(0, MAX_ARCH_BANDS)) {
+    const label =
+      typeof item === 'string'
+        ? clip(item, 40)
+        : clip(objectRecord(item)?.label, 40)
+    if (!label) continue
+    bands.push({ id: uid(), label })
+  }
+  return bands
+}
+
+function nodesFrom(raw: unknown, bands: ArchitectureBand[]): ArchitectureNode[] {
+  if (!Array.isArray(raw)) return []
+  const nodes: ArchitectureNode[] = []
+  for (const item of raw.slice(0, MAX_ARCH_NODES)) {
+    const node = objectRecord(item)
+    if (!node) continue
+    const label = clip(node.label, 40)
+    const note = clip(node.note, 80)
+    if (!label && !note) continue
+    const bandLabel = clip(node.band, 40)
+    const band =
+      bands.find((entry) => entry.id === bandLabel || entry.label === bandLabel)?.id ??
+      bands[0]?.id ??
+      ''
+    nodes.push({
+      id: uid(),
+      icon: isArchitectureIcon(node.icon) ? node.icon : 'switch',
+      label,
+      note,
+      band,
+    })
+  }
+  return nodes
 }
 
 function statsFrom(raw: unknown): { value: string; label: string }[] {

@@ -52,7 +52,16 @@ const TOOL = {
             properties: {
               kind: {
                 type: 'string',
-                enum: ['narrative', 'list', 'stats', 'quote', 'close', 'table', 'chart'],
+                enum: [
+                  'narrative',
+                  'list',
+                  'stats',
+                  'quote',
+                  'close',
+                  'table',
+                  'chart',
+                  'architecture',
+                ],
               },
               kicker: { type: 'string' },
               title: { type: 'string' },
@@ -99,6 +108,49 @@ const TOOL = {
                   properties: {
                     label: { type: 'string' },
                     value: { type: 'string' },
+                  },
+                },
+              },
+              architectureLayout: {
+                type: 'string',
+                enum: ['layers', 'capabilities', 'icons'],
+              },
+              architectureBands: {
+                type: 'array',
+                maxItems: 5,
+                items: {
+                  type: 'object',
+                  required: ['label'],
+                  properties: { label: { type: 'string' } },
+                },
+              },
+              architectureNodes: {
+                type: 'array',
+                maxItems: 12,
+                items: {
+                  type: 'object',
+                  required: ['label'],
+                  properties: {
+                    icon: {
+                      type: 'string',
+                      enum: [
+                        'user',
+                        'device',
+                        'switch',
+                        'router',
+                        'firewall',
+                        'identity',
+                        'cloud',
+                        'server',
+                        'app',
+                        'endpoint',
+                        'analytics',
+                        'access',
+                      ],
+                    },
+                    label: { type: 'string' },
+                    note: { type: 'string' },
+                    band: { type: 'string' },
                   },
                 },
               },
@@ -254,7 +306,7 @@ function systemPrompt(): string {
     'Learn the customer, the audience, the Cisco offer, any real quantities or prices the user already knows, and the decision they want.',
     'Do not invent dollar amounts, SKUs, or discounts. If they did not give numbers, leave the table out.',
     'When you can draft a useful deck, call build_deck with the full document.',
-    'Use narrative, list, stats, table, chart, quote, and close. End with a close that names the next step.',
+    'Use narrative, list, stats, table, chart, architecture, quote, and close. Architecture is a layered diagram, capability map, or icon row with Cisco-style nodes. End with a close that names the next step.',
     'After the deck is saved, tell them it is ready and ask what to change. Call build_deck again with the full revised deck if they want changes.',
     `Today is ${today}.`,
   ].join(' ')

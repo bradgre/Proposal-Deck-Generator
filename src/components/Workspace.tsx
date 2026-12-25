@@ -23,6 +23,7 @@ const ADD_KINDS: { id: SectionKind; label: string }[] = [
   { id: 'stats', label: 'Numbers' },
   { id: 'table', label: 'Table' },
   { id: 'chart', label: 'Chart' },
+  { id: 'architecture', label: 'Architecture' },
   { id: 'quote', label: 'Quote' },
   { id: 'close', label: 'Close' },
 ]

@@ -1,9 +1,11 @@
+import { architectureHasContent } from '../architecture'
 import {
   chartPointsFromSection,
   chartUsesMoney,
   tableHasContent,
 } from '../table'
 import type { Section } from '../types'
+import { ArchitectureView } from './ArchitectureView'
 import { DataChart } from './DataChart'
 import { TableView } from './TableView'
 
@@ -26,6 +28,12 @@ export function SectionMedia({ section }: Props) {
         title={section.title}
       />
     )
+  }
+  if (
+    section.kind === 'architecture' &&
+    architectureHasContent(section.architectureNodes)
+  ) {
+    return <ArchitectureView section={section} />
   }
   return null
 }
